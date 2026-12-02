@@ -62,7 +62,7 @@ src/
   context/      LikedProductsContext
   data/         products.ts, caseStudies.ts, faq.ts — app-wide data
   hooks/        useEscapeKey, usePageEntrance, useDocumentMeta, useLeadForm
-  lib/          leads.ts, visitorContext.ts, finderAnswers.ts, web3forms.ts, findProduct.ts
+  lib/          leads.ts, visitorContext.ts, finderAnswers.ts, findProduct.ts
   pages/<Page>/ <Page>.tsx + <Page>.module.css + components/<Name>/
   styles/       tokens.css (design tokens), global.css
   types/        product.ts
@@ -107,15 +107,18 @@ visitor came from: UTM tags, referrer, landing page, and the page that led to th
 form (`src/lib/visitorContext.ts`). The Partners page "Register a Deal" button
 links to the contact form with `?source=register-deal`, which tags the lead.
 
-**Email backup.** If the function can't deliver (Pipedrive down, bad token, or the
-`PIPEDRIVE_*` variables not set), the browser sends the Web3Forms email the forms
-used before (`src/lib/leads.ts`), so no lead is lost. Bots are dropped by a hidden
-honeypot field and a minimum fill time.
+**No backup channel.** If the function can't deliver (Pipedrive down, bad token, or
+the `PIPEDRIVE_*` variables not set), the form shows an error asking the visitor to
+retry or email info@projectory.live, and the function logs the failure. There used to
+be a browser-side Web3Forms email backup; it was removed because its key had to live
+in the page, and bots used it to skip the spam checks. Don't add a backup that puts a
+key in the browser. Bots are dropped by a hidden honeypot field, a minimum fill time,
+and the Vercel Firewall (Bot Protection plus a rate limit on `POST /api/lead-form`,
+set in the dashboard, not in this repo).
 
 **It only runs on Vercel.** `npm run dev` has no local backend for it (unlike the
-activity endpoints, which Vite proxies straight to Apps Script), so there the forms
-fall back to the Web3Forms email, as they always have. Don't submit them while
-developing; test on the staging preview.
+activity endpoints, which Vite proxies straight to Apps Script), so the forms show
+their error message locally. Test them on the staging preview.
 
 **Custom fields** are found by name, so any Pipedrive account works once they
 exist. Create them once per account, with `PIPEDRIVE_COMPANY_DOMAIN` and

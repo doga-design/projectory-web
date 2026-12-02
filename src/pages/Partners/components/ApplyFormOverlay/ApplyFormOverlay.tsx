@@ -10,7 +10,7 @@ import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import HoneypotField from '@/components/HoneypotField/HoneypotField';
 import { useLeadForm } from '@/hooks/useLeadForm';
-import { fieldErrorMessage } from '@/lib/leads';
+import { leadErrorMessage } from '@/lib/leads';
 import { bannerProgram, partnerPrograms, type ApplyProgram } from '../../partnersData';
 import styles from './ApplyFormOverlay.module.css';
 
@@ -118,23 +118,17 @@ const OverlayPanel = ({ program, onClose }: OverlayPanelProps) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // Goes to Pipedrive as a lead; a Web3Forms email is the backup if Pipedrive can't take it.
+  // Goes to Pipedrive as a lead.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('');
     const result = await send({
       form: 'partner-application',
       fields: { ...formData, program },
-      fallback: {
-        subject: `Partner application (${program})`,
-        from_name: formData.name,
-        ...formData,
-        program,
-      },
       embedded: true,
     });
     if (result.ok) setSubmitted(true);
-    else setStatus(fieldErrorMessage(result) ?? 'Something went wrong. Please try again.');
+    else setStatus(leadErrorMessage(result));
   };
 
   return (

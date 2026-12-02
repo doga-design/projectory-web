@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { submitLead, type LeadRequest, type LeadResult } from '@/lib/leads';
 
 /**
- * Shared by the lead forms: sends through /api/lead-form (email backup) and holds the
+ * Shared by the lead forms: sends through /api/lead-form and holds the
  * honeypot's value. Render `<HoneypotField {...honeypotProps} />` inside the form.
  */
 export function useLeadForm() {

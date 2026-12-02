@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useLikedProducts } from '@/context/LikedProductsContext';
 import { Link } from 'react-router-dom';
 import { getProductsByIds } from '@/lib/findProduct';
 import styles from './GetEstimatePage.module.css';
 import HoneypotField from '@/components/HoneypotField/HoneypotField';
 import { useLeadForm } from '@/hooks/useLeadForm';
-import { fieldErrorMessage } from '@/lib/leads';
+import { leadErrorMessage } from '@/lib/leads';
 import { clearFinderAnswers, readFinderAnswers } from '@/lib/finderAnswers';
 
 import { teal as shape2 } from '@/assets/images/shapes/floaters';
@@ -25,27 +25,17 @@ const GetEstimatePage: React.FC = () => {
     eventDate: '',
     eventLocation: '',
     message: '',
-    selectedProducts: likedProducts.join(', '),
   });
   const [status, setStatus] = useState('');
   const [showOverlay, setShowOverlay] = useState(false);
   const { send, sending, honeypotProps } = useLeadForm();
-
-  // Update selectedProducts field whenever likedProducts changes
-  useEffect(() => {
-    setFormData((prev) => ({
-      ...prev,
-      selectedProducts: likedProducts.join(', '),
-    }));
-  }, [likedProducts]);
 
   // Handle changes on visible form fields
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // Sends to Pipedrive with product names and the Product Finder answers; the Web3Forms email
-  // (unchanged from before) is the backup.
+  // Sends to Pipedrive with product names and the Product Finder answers.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('Sending...');
@@ -61,16 +51,6 @@ const GetEstimatePage: React.FC = () => {
         products: getProductsByIds(likedProducts).map((p) => p.name),
         finder: readFinderAnswers(),
       },
-      fallback: {
-        subject: 'Estimate Request from Projectory',
-        from_name: formData.name,
-        name: formData.name,
-        email: formData.email,
-        eventDate: formData.eventDate,
-        eventLocation: formData.eventLocation,
-        message: formData.message,
-        selectedProducts: formData.selectedProducts,
-      },
     });
 
     if (result.ok) {
@@ -78,7 +58,7 @@ const GetEstimatePage: React.FC = () => {
       setShowOverlay(true);
       setStatus('');
     } else {
-      setStatus(fieldErrorMessage(result) ?? 'Failed to send message. Please try again.');
+      setStatus(leadErrorMessage(result));
     }
   };
 
@@ -135,14 +115,6 @@ const GetEstimatePage: React.FC = () => {
 
         <div className={styles.formWrapper}>
           <form onSubmit={handleSubmit} className={styles.estimateForm}>
-            {/* Hidden fields for Web3Forms */}
-
-            <input
-              type="hidden"
-              name="selectedProducts"
-              value={formData.selectedProducts}
-              readOnly
-            />
             <HoneypotField {...honeypotProps} />
 
             {/* Visible fields */}

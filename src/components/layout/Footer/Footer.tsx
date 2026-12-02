@@ -11,7 +11,7 @@ import cookieNoticePdf from '@/assets/documents/cookie-notice.pdf';
 import Button from '@/components/Button/Button';
 import HoneypotField from '@/components/HoneypotField/HoneypotField';
 import { useLeadForm } from '@/hooks/useLeadForm';
-import { fieldErrorMessage } from '@/lib/leads';
+import { leadErrorMessage } from '@/lib/leads';
 
 const Footer = () => {
   const [introDeckEmail, setIntroDeckEmail] = useState('');
@@ -24,18 +24,13 @@ const Footer = () => {
     const result = await send({
       form: 'intro-deck',
       fields: { email: introDeckEmail },
-      fallback: {
-        name: 'Intro deck request',
-        email: introDeckEmail,
-        message: 'Request for Projectory intro deck (from website footer).',
-      },
       embedded: true,
     });
     if (result.ok) {
       setIntroDeckStatus("Thanks! We'll share the deck with you soon.");
       setIntroDeckEmail('');
     } else {
-      setIntroDeckStatus(fieldErrorMessage(result) ?? 'Something went wrong. Please try again.');
+      setIntroDeckStatus(leadErrorMessage(result));
     }
   };
 

@@ -12,8 +12,9 @@
  *   6. pins a note with the message and where the visitor came from
  *
  * If this function can't deliver (not configured, Pipedrive down, bad token),
- * the browser sends the old Web3Forms email instead (src/lib/leads.ts), so no
- * lead is lost.
+ * the form shows an error asking the visitor to retry or email us. There is no
+ * browser-side backup: a key the browser holds is public, and bots used the
+ * old Web3Forms one to skip these spam checks.
  *
  * Environment Variables Required (Vercel project settings; never in code):
  * - PIPEDRIVE_COMPANY_DOMAIN: the "yourcompany" in yourcompany.pipedrive.com
@@ -28,8 +29,8 @@
  *   → 200 { ok: true }
  *   → 400 { ok: false, code: "invalid", fieldErrors } | { code: "invalid_json" }
  *   → 405 { ok: false, code: "method_not_allowed" }
- *   → 503 { ok: false, code: "not_configured" }  (browser uses the email)
- *   → 502 { ok: false, code: "pipedrive_error" }  (browser uses the email)
+ *   → 503 { ok: false, code: "not_configured" }  (form shows an error)
+ *   → 502 { ok: false, code: "pipedrive_error" }  (form shows an error)
  */
 
 // ── Forms and custom fields ──────────────────────────────────────────────────
@@ -541,7 +542,8 @@ async function handler(req, res) {
 
   const config = getConfig();
   if (!config) {
-    // Env vars not set: the browser falls back to the Web3Forms email.
+    // Env vars not set: nothing can be saved, so say so loudly.
+    console.error("[lead-form] PIPEDRIVE_* env vars are not set; lead not saved");
     return res.status(503).json({ ok: false, code: "not_configured" });
   }
 

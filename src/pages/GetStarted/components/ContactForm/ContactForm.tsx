@@ -5,7 +5,7 @@ import styles from './ContactForm.module.css';
 import HoneypotField from '@/components/HoneypotField/HoneypotField';
 import { useLikedProducts } from '@/context/LikedProductsContext';
 import { useLeadForm } from '@/hooks/useLeadForm';
-import { fieldErrorMessage } from '@/lib/leads';
+import { leadErrorMessage } from '@/lib/leads';
 import { getProductsByIds } from '@/lib/findProduct';
 import { readFinderAnswers } from '@/lib/finderAnswers';
 
@@ -80,20 +80,6 @@ const ContactForm = () => {
     const result = await send({
       form: 'contact',
       fields: { ...formData, ...source, products, finder },
-      fallback: {
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        company: formData.company,
-        message: formData.message,
-        ...source,
-        ...(products.length > 0 && { selectedProducts: products.join(', ') }),
-        ...(finder && {
-          experienceType: finder.type.join(', '),
-          objectives: finder.objectives.join(', '),
-          seating: finder.seating.join(', '),
-        }),
-      },
     });
 
     if (result.ok) {
@@ -106,7 +92,7 @@ const ContactForm = () => {
         message: '',
       });
     } else {
-      setStatus(fieldErrorMessage(result) ?? 'Failed to send message. Please try again.');
+      setStatus(leadErrorMessage(result));
     }
   };
 
