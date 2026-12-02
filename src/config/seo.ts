@@ -4,10 +4,16 @@
 // headings, hero descriptions, the footer tagline) rather than invented, so
 // search results match the page a visitor lands on.
 
-// Deliberately absent: og:image — there is no 1200x630 brand asset in the repo,
-// and the logos are SVGs, which social platforms do not render.
-
 export const SITE_NAME = 'Projectory';
+
+/**
+ * Link-preview image for every page (Slack, LinkedIn, iMessage…): the team photo from
+ * Who We Are, cropped by Cloudinary to the 1200x630 JPG the platforms expect (they
+ * don't render SVG or AVIF). index.html repeats this URL, because preview bots read
+ * only the static HTML and never run this code; keep the two in sync.
+ */
+export const OG_IMAGE =
+  'https://res.cloudinary.com/dazzkestf/image/upload/c_fill,w_1200,h_630,g_auto,f_jpg,q_auto/v1786648778/who-we-are/whoWeAreThree_emflfj.jpg';
 
 /**
  * Canonical origin: apex host, no www, no trailing slash.

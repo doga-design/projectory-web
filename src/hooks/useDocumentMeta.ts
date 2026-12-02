@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { SITE_NAME, SITE_URL, type PageMeta } from '@/config/seo';
+import { OG_IMAGE, SITE_NAME, SITE_URL, type PageMeta } from '@/config/seo';
 
 // Creates the tag on first use, then updates it in place. Reusing the same
 // element on every navigation is what keeps repeated route changes from
@@ -49,8 +49,11 @@ export function useDocumentMeta({ title, description }: PageMeta) {
     upsertMeta('property', 'og:type', 'website');
     upsertMeta('property', 'og:url', canonical);
 
-    upsertMeta('name', 'twitter:card', 'summary');
+    upsertMeta('property', 'og:image', OG_IMAGE);
+
+    upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', fullTitle);
     upsertMeta('name', 'twitter:description', description);
+    upsertMeta('name', 'twitter:image', OG_IMAGE);
   }, [title, description, pathname]);
 }
