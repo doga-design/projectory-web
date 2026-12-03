@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Button from '@/components/Button/Button';
 import styles from './ContactForm.module.css';
@@ -47,6 +47,19 @@ const AddressIcon = () => (
   </svg>
 );
 
+// The send states the submit button shows. Kept short so the button stays its idle width.
+// Field errors (e.g. an invalid email) stay in the status line under the button.
+const BUTTON_LABELS = {
+  idle: 'Get In Touch',
+  sending: 'Sending…',
+  sent: 'Message Sent',
+  failed: 'Try Again',
+} as const;
+type ButtonState = keyof typeof BUTTON_LABELS;
+
+// How long "sent" or "failed" stays on the button before it reads "Get In Touch" again.
+const STATUS_RESET_MS = 3500;
+
 const ContactForm = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -56,7 +69,8 @@ const ContactForm = () => {
     message: '',
   });
 
-  const [status, setStatus] = useState('');
+  const [buttonState, setButtonState] = useState<ButtonState>('idle');
+  const [fieldError, setFieldError] = useState('');
   const { send, sending, honeypotProps } = useLeadForm();
   const { likedProducts } = useLikedProducts();
 
@@ -66,11 +80,21 @@ const ContactForm = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+    // Editing a field is the retry, so the button is ready again.
+    if (buttonState === 'failed') setButtonState('idle');
   };
+
+  // "Sent" and "failed" fall back to the idle label after a moment.
+  useEffect(() => {
+    if (buttonState === 'idle' || buttonState === 'sending') return;
+    const timer = setTimeout(() => setButtonState('idle'), STATUS_RESET_MS);
+    return () => clearTimeout(timer);
+  }, [buttonState]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus('Sending...');
+    setButtonState('sending');
+    setFieldError('');
 
     const source = registerDeal ? { source: 'register-deal' } : {};
     // Hearted products and Product Finder answers from this browser, sent like the estimate form
@@ -83,7 +107,7 @@ const ContactForm = () => {
     });
 
     if (result.ok) {
-      setStatus('Message sent successfully!');
+      setButtonState('sent');
       setFormData({
         name: '',
         email: '',
@@ -91,8 +115,12 @@ const ContactForm = () => {
         company: '',
         message: '',
       });
+    } else if (result.fieldErrors) {
+      // The server rejected a field: say which under the button, as before.
+      setButtonState('idle');
+      setFieldError(leadErrorMessage(result));
     } else {
-      setStatus(leadErrorMessage(result));
+      setButtonState('failed');
     }
   };
 
@@ -183,11 +211,30 @@ const ContactForm = () => {
           />
         </label>
 
-        <Button type="submit" variant="coral" className={styles.submit} disabled={sending}>
-          Get In Touch
+        <Button
+          type="submit"
+          variant="coral"
+          className={styles.submit}
+          disabled={sending || buttonState === 'failed'}
+          data-failed={buttonState === 'failed'}
+        >
+          {/* All labels share one grid cell, so the button is as wide as the longest one and
+              never jumps; only the current one is visible (and announced). */}
+          <span className={styles.submitLabels} aria-live="polite">
+            {(Object.keys(BUTTON_LABELS) as ButtonState[]).map((state) => (
+              <span
+                key={state}
+                className={styles.submitLabel}
+                data-active={state === buttonState}
+                aria-hidden={state !== buttonState}
+              >
+                {BUTTON_LABELS[state]}
+              </span>
+            ))}
+          </span>
         </Button>
 
-        {status && <p className={styles.statusMessage}>{status}</p>}
+        {fieldError && <p className={styles.statusMessage}>{fieldError}</p>}
       </form>
     </section>
   );
