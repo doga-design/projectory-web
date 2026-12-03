@@ -347,11 +347,18 @@
 }
 
 /* Wide screens: the cards and FAQ sit in the page's content column, edges in line with the
-   footer (the cards' column held at its 2240px width). */
+   footer (the cards' column held at its 2240px width). The FAQ takes Pricing's layout: title and
+   list in the same 5:7 split as FaqAccordion's split variant. */
 @media (min-width: 2000px) {
   .gitWrapper,
   .faqAccordion .faqAccordionInner {
     max-width: var(--content-width);
+  }
+
+  .faqAccordion .faqAccordionInner {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    column-gap: var(--block-2);
   }
 }
 
