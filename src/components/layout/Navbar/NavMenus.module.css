@@ -10,15 +10,15 @@
   --accent: var(--brand-teal);
 }
 
-/* The site's eyebrow style (brand colour, body face, title case), at nav scale. */
+/* Section label: grey, body face, title case, at the menu links' size. */
 .eyebrow {
   margin: 0 0 var(--space-2);
   padding: 0 var(--space-3);
   font-family: var(--font-body);
-  font-size: var(--font-size-md);
+  font-size: 1rem;
   font-weight: 400;
   line-height: var(--leading-relaxed);
-  color: var(--brand-lime);
+  color: var(--color-text-dim);
 }
 
 /* Shared row link: same 8px hover chip as the top-level nav items. */
