@@ -63,18 +63,11 @@ export function ProductsMenu({ onNavigate }: MenuProps) {
 export function CaseStudiesMenu({ onNavigate }: MenuProps) {
   const studies = featuredStudy.studies.flatMap(({ id, image }) => {
     const study = caseStudiesData.find((s) => s.id === id);
-    return study ? [{ id, image, name: study.name }] : [];
+    return study ? [{ id, image, name: study.name, tagline: study.tagline }] : [];
   });
 
   return (
     <div>
-      <div className={styles.menuHeader}>
-        <p className={styles.headerEyebrow}>Featured case studies</p>
-        <Link to="/case-studies" className={styles.headerLink} onClick={onNavigate}>
-          All case studies
-          <FiArrowRight aria-hidden="true" />
-        </Link>
-      </div>
       <ul className={styles.studyGrid}>
         {studies.map((study) => (
           <li key={study.id}>
@@ -90,10 +83,15 @@ export function CaseStudiesMenu({ onNavigate }: MenuProps) {
                 />
               </span>
               <span className={styles.studyName}>{study.name}</span>
+              <span className={styles.studyTagline}>{study.tagline}</span>
             </Link>
           </li>
         ))}
       </ul>
+      <Link to="/case-studies" className={styles.allLink} onClick={onNavigate}>
+        All case studies
+        <FiArrowRight aria-hidden="true" />
+      </Link>
     </div>
   );
 }
