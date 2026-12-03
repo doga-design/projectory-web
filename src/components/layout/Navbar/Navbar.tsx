@@ -94,6 +94,7 @@ function useNavMenus() {
     },
   });
 
+  // Props for the chevron button (the label next to it is a plain page link).
   const triggerProps = (id: MenuId) => ({
     ref: (el: HTMLButtonElement | null) => {
       triggers.current[id] = el;
@@ -247,16 +248,25 @@ const Navbar = () => {
                       const panelId = `nav-menu-${menu}`;
                       return (
                         <li key={to} {...menus.itemProps(menu)}>
-                          <button
-                            type="button"
+                          {/* One hover chip, two targets: the label goes to the page,
+                              the chevron opens the menu (for keyboard and touch). */}
+                          <div
                             className={`${styles.navLink} ${styles.menuTrigger}${isOpen ? ` ${styles.menuTriggerOpen}` : ''}`}
-                            aria-expanded={isOpen}
-                            aria-controls={panelId}
-                            {...menus.triggerProps(menu)}
                           >
-                            {label}
-                            <FiChevronDown className={styles.menuChevron} aria-hidden="true" />
-                          </button>
+                            <Link to={to} className={styles.menuTriggerLink}>
+                              {label}
+                            </Link>
+                            <button
+                              type="button"
+                              className={styles.menuToggle}
+                              aria-label={`${label} menu`}
+                              aria-expanded={isOpen}
+                              aria-controls={panelId}
+                              {...menus.triggerProps(menu)}
+                            >
+                              <FiChevronDown className={styles.menuChevron} aria-hidden="true" />
+                            </button>
+                          </div>
                           <div
                             id={panelId}
                             className={`${styles.menuPanel}${isOpen ? ` ${styles.menuPanelOpen}` : ''}`}

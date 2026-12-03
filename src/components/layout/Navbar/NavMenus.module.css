@@ -24,7 +24,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px var(--space-3);
+  padding: 7px var(--space-3);
   border-radius: var(--radius-sm);
   font-size: 1rem;
   line-height: 1.2;
@@ -42,7 +42,7 @@
 
 .allLink {
   display: inline-flex;
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   color: var(--color-text-muted);
 }
 
@@ -61,16 +61,19 @@
 }
 
 /* ——— Products ——— */
+/* The objective list takes the width it needs; the cards fill the rest. */
 .productsLayout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 250px;
-  gap: var(--space-6);
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-7);
 }
 
+/* Columns hug their labels instead of splitting the width, so the two lists
+   sit together rather than drifting apart. */
 .objectiveList {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2px var(--space-2);
+  grid-template-columns: repeat(2, max-content);
+  gap: 0 var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
