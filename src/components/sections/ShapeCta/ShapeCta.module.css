@@ -23,6 +23,19 @@
   }
 }
 
+/* Wide screens: the big teal and red shapes come in toward the copy, slightly smaller, and the
+   small lime one sits higher. */
+@media (min-width: 2000px) {
+  .section {
+    --lh-midLeft-left: 40px;
+    --lh-midLeft-w: 290px;
+    --lh-midRight-top: 530px;
+    --lh-midRight-right: 120px;
+    --lh-midRight-w: 250px;
+    --lh-lower-bottom: 320px;
+  }
+}
+
 /* Very short screens: smaller shapes, and extra room above and below the section. */
 @media (max-height: 670px) {
   .section {

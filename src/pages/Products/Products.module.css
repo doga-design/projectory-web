@@ -1,4 +1,6 @@
+/* Grows on wide screens: see src/styles/wideScale.module.css. */
 .productPage {
+  composes: page from '../../styles/wideScale.module.css';
   background-color: var(--color-bg);
 }
 
@@ -9,9 +11,16 @@
   flex-direction: column;
   gap: var(--block-6);
   width: 100%;
-  max-width: 1200px;
+  max-width: calc(var(--content-width) + 100px);
   margin: 0 auto;
   padding: calc(var(--block-4) - 10px) 50px var(--block-6);
+}
+
+/* The CTA cards stop growing at their 2240px size, at the column's 2240px width, centred. */
+.ctaPair {
+  composes: holdAt2240 from '../../styles/wideScale.module.css';
+  max-width: var(--content-width);
+  margin-inline: auto;
 }
 
 /* In the page column, so the cards line up with every other section, and the same gap from the
@@ -34,6 +43,14 @@
      (useCatalogueScroll); any held space stays empty below the last row. */
   align-content: start;
   gap: var(--space-5);
+}
+
+/* Wide screens: from here the column fits four cards at least as big as three at 1920px.
+   (20 products fill five rows.) */
+@media (min-width: 2400px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* Three cards would be too small for the longest title here. */
@@ -68,6 +85,7 @@
 
 .hero {
   --lh-shape-opacity: 1;
+  --lh-title-max: calc(80px + 16 * var(--scale-ramp));
 }
 
 @media (max-width: 768px) {

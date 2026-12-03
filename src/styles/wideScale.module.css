@@ -1,0 +1,56 @@
+/* Wide-screen scale
+ * ═════════════════
+ * A page that should grow on wide screens composes .page on its root:
+ *
+ *   .page { composes: page from '../../styles/wideScale.module.css'; }
+ *
+ * Between 2000px and 2560px its type and spacing tokens grow with the content column, so it reads
+ * like the 1920 layout instead of a small strip; past 2560px they hold. Headings grow more than
+ * body text, spacing more than either. Below 2000px every value is the token's normal size.
+ *
+ * --scale-ramp is how far the page has grown: 0px up to 2000px, 1px from 2560px (0px on pages
+ * that don't scale). A size with no token grows inside a scaled page with N * var(--scale-ramp).
+ */
+.page {
+  --scale-ramp: var(--wide-ramp);
+
+  /* The column, recomputed here so a group that holds (below) gets the column at its own size. */
+  --content-width: calc(1100px + 460 * var(--scale-ramp));
+
+  --font-size-xs: calc(13px + 1 * var(--scale-ramp));
+  --font-size-s: calc(14px + 2 * var(--scale-ramp));
+  --font-size-sm: calc(17px + 2 * var(--scale-ramp));
+  --font-size-md: calc(18px + 3 * var(--scale-ramp));
+  --font-size-lg: calc(20px + 3 * var(--scale-ramp));
+  --font-size-lead: calc(23px + 4 * var(--scale-ramp));
+  --font-size-xl: calc(24px + 4 * var(--scale-ramp));
+  --font-size-2xl: calc(32px + 6 * var(--scale-ramp));
+  --font-size-statement: calc(38px + 12 * var(--scale-ramp));
+  --font-size-heading: calc(40px + 8 * var(--scale-ramp));
+  --font-size-3xl: calc(48px + 10 * var(--scale-ramp));
+  --font-size-display: calc(55px + 11 * var(--scale-ramp));
+  --font-size-hero: calc(70px + 14 * var(--scale-ramp));
+  --font-size-hero-home: calc(80px + 16 * var(--scale-ramp));
+
+  --space-3: calc(12px + 2 * var(--scale-ramp));
+  --space-4: calc(16px + 3 * var(--scale-ramp));
+  --space-5: calc(20px + 4 * var(--scale-ramp));
+  --space-6: calc(24px + 5 * var(--scale-ramp));
+  --space-7: calc(30px + 6 * var(--scale-ramp));
+  --space-8: calc(50px + 10 * var(--scale-ramp));
+  --block-1: calc(28px + 6 * var(--scale-ramp));
+  --block-2: calc(40px + 10 * var(--scale-ramp));
+  --block-3: calc(56px + 14 * var(--scale-ramp));
+  --block-4: calc(80px + 20 * var(--scale-ramp));
+  --block-5: calc(100px + 25 * var(--scale-ramp));
+  --block-6: calc(140px + 40 * var(--scale-ramp));
+  --block-7: calc(150px + 38 * var(--scale-ramp));
+  --block-8: calc(180px + 45 * var(--scale-ramp));
+}
+
+/* A group (a pair or row of cards) that stops growing at its 2240px size: the ramp is capped
+   there, and the scale above is recomputed from it for everything inside. */
+.holdAt2240 {
+  composes: page;
+  --scale-ramp: calc(clamp(0px, 100vw - 2000px, 240px) / 560);
+}

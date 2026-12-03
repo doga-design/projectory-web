@@ -10,8 +10,8 @@ const ACCENTS = {
 } as const satisfies Record<string, { badge: string; button: ButtonVariant }>;
 
 /** Two side-by-side CTA cards under the product grid, each with a bobbing P badge on a corner. */
-const CtaPair = () => (
-  <section className={styles.pair}>
+const CtaPair = ({ className }: { className?: string }) => (
+  <section className={`${styles.pair}${className ? ` ${className}` : ''}`}>
     {ctaPair.map(({ accent, title, body, button }) => (
       <article key={accent} className={`${styles.card} ${styles[accent]}`}>
         <div className={styles.content}>

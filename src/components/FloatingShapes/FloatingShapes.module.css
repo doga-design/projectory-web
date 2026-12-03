@@ -53,6 +53,39 @@
   animation: floatShape 5s ease-in-out 0.9s infinite alternate;
 }
 
+/* Wide screens, with stayNearCopy: the shapes keep their 2000px arrangement around the copy on a
+   centred stage instead of drifting to the screen edges, and grow with the page's own scale
+   (--scale-ramp): on a page that grows they widen and grow with its column; on one that doesn't
+   they stay exactly as at 2000px. The section still clips them, so they can hang over the stage's
+   edges. Every default replaced here is at its maximum by 2000px, so they pick up from exactly
+   there; a page's own --lh-* values still win. */
+@media (min-width: 2000px) {
+  .nearCopy {
+    max-width: calc(2000px + 460 * var(--scale-ramp));
+    margin-inline: auto;
+    overflow: visible;
+  }
+
+  .nearCopy .shapeMidRight {
+    top: var(--lh-midRight-top, calc(140px + 30 * var(--scale-ramp)));
+    width: var(--lh-midRight-w, calc(300px + 60 * var(--scale-ramp)));
+  }
+
+  .nearCopy .shapeMidLeft {
+    width: var(--lh-midLeft-w, calc(340px + 70 * var(--scale-ramp)));
+  }
+
+  .nearCopy .shapeUpper {
+    left: var(--lh-upper-left, calc(50% - 340px - 70 * var(--scale-ramp)));
+    width: var(--lh-upper-w, calc(180px + 36 * var(--scale-ramp)));
+  }
+
+  .nearCopy .shapeLower {
+    left: var(--lh-lower-left, calc(50% + 220px + 45 * var(--scale-ramp)));
+    width: var(--lh-lower-w, calc(155px + 30 * var(--scale-ramp)));
+  }
+}
+
 /* Reduced motion: arriving shapes sit still at their resting positions. */
 @media (prefers-reduced-motion: reduce) {
   .arriving .shape {

@@ -62,6 +62,18 @@
   --space-7: 30px;
   --space-8: 50px;
 
+  /* Wide screens: 0px up to 2000px wide (the Wide breakpoint), rising smoothly to 1px at 2560px,
+     then holding. A fluid size adds N * var(--wide-ramp) to grow by N px across that range, so it
+     never changes below 2000px. */
+  --wide-ramp: calc(clamp(0px, 100vw - 2000px, 560px) / 560);
+
+  /* How far the current page has grown on wide screens. 0px unless the page composes the
+     wide-screen scale (src/styles/wideScale.module.css), which sets it from --wide-ramp. */
+  --scale-ramp: 0px;
+
+  /* Page content column: 1100px, widening to 1560px on wide screens. */
+  --content-width: calc(1100px + 460 * var(--wide-ramp));
+
   /* Block */
   --block-1: 28px;
   --block-2: 40px;

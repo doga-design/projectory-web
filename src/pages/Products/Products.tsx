@@ -64,6 +64,7 @@ const Products = () => {
         wideDescription
         solidShapes
         swapSidesOnMobile
+        stayNearCopy
         entranceKey="products"
       />
 
@@ -88,7 +89,7 @@ const Products = () => {
           </div>
         </section>
 
-        <CtaPair />
+        <CtaPair className={styles.ctaPair} />
 
         <CaseStudyFeature {...featuredStudy} />
       </div>

@@ -11,7 +11,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 420px;
+  /* Grows on wide screens, so the wider cards keep their proportions. */
+  min-height: calc(420px + 120 * var(--scale-ramp));
   padding: var(--block-3) var(--block-2);
   border-radius: var(--radius-xl);
   background-color: var(--card-bg);
@@ -69,7 +70,8 @@
 }
 
 .body {
-  max-width: 334px;
+  /* Grows with the text on wide screens (16.7em of --font-size-lg). */
+  max-width: calc(334px + 50.1 * var(--scale-ramp));
   font-family: var(--font-body);
   font-size: var(--font-size-lg);
   line-height: var(--leading-normal);
@@ -88,7 +90,7 @@
 .badge {
   position: absolute;
   z-index: 2;
-  width: clamp(90px, 11vw, 160px);
+  width: clamp(90px, 11vw, calc(160px + 40 * var(--scale-ramp)));
   height: auto;
   pointer-events: none;
   rotate: var(--badge-rotate);

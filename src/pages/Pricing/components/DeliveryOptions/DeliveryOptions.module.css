@@ -9,7 +9,9 @@
   overflow: visible;
 }
 
+/* The plan cards stop growing at their 2240px size. */
 .cards {
+  composes: holdAt2240 from '../../../../styles/wideScale.module.css';
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -32,9 +34,9 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
-  width: 420px;
-  height: 877px;
-  padding: 50px 55px var(--block-2);
+  width: calc(420px + 84 * var(--scale-ramp));
+  height: calc(877px + 175 * var(--scale-ramp));
+  padding: calc(50px + 10 * var(--scale-ramp)) calc(55px + 11 * var(--scale-ramp)) var(--block-2);
   justify-content: flex-start;
   align-items: stretch;
   border-radius: var(--radius-md);
@@ -153,7 +155,7 @@
   font-family: var(--font-body);
   font-size: var(--font-size-md);
   font-weight: 400;
-  line-height: 22px;
+  line-height: calc(22px + 4 * var(--scale-ramp));
   letter-spacing: 0.04em;
   color: var(--color-text-dim);
   font-feature-settings:
@@ -166,7 +168,7 @@
 .title {
   margin: 0 0 var(--space-2);
   font-family: var(--font-medium);
-  font-size: 52px;
+  font-size: calc(52px + 10 * var(--scale-ramp));
   font-weight: 500;
   line-height: var(--leading-none);
   color: var(--color-text);
@@ -179,15 +181,15 @@
 }
 
 .column:nth-child(2) .title {
-  font-size: 51px;
+  font-size: calc(51px + 10 * var(--scale-ramp));
 }
 
 .subtitle {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: var(--font-size-sm);
   font-weight: 400;
-  line-height: 24px;
+  line-height: calc(24px + 3 * var(--scale-ramp));
   color: var(--color-text);
   font-feature-settings:
     'liga' off,
@@ -195,12 +197,12 @@
 }
 
 .column:nth-child(1) .subtitle {
-  max-width: 320px;
+  max-width: calc(320px + 38 * var(--scale-ramp));
   white-space: pre-line;
 }
 
 .column:nth-child(2) .subtitle {
-  max-width: 260px;
+  max-width: calc(260px + 31 * var(--scale-ramp));
 }
 
 .divider {
@@ -243,7 +245,7 @@
 .column:nth-child(1) .featureItem:nth-child(4),
 .column:nth-child(1) .featureItem:nth-child(5),
 .column:nth-child(1) .featureItem:nth-child(6) {
-  max-width: 260px;
+  max-width: calc(260px + 31 * var(--scale-ramp));
 }
 
 .column:nth-child(2) .featureGroups {
@@ -263,7 +265,7 @@
 }
 
 .column:nth-child(2) .featureGroupTitle {
-  font-size: 17px;
+  font-size: var(--font-size-sm);
 }
 
 .column:nth-child(2) .featureText {
@@ -281,15 +283,15 @@
 
 .checkIcon {
   flex-shrink: 0;
-  width: 19px;
-  height: 19px;
+  width: calc(19px + 3 * var(--scale-ramp));
+  height: calc(19px + 3 * var(--scale-ramp));
   margin-top: 6px;
 }
 
 .circleIcon {
   flex-shrink: 0;
-  width: 14px;
-  height: 14px;
+  width: calc(14px + 2 * var(--scale-ramp));
+  height: calc(14px + 2 * var(--scale-ramp));
   margin-top: var(--space-2);
   border: 1.5px solid var(--color-text);
   border-radius: 50%;
@@ -335,8 +337,8 @@
 .badgeAmber,
 .badgeTeal {
   position: absolute;
-  width: 190px;
-  height: 190px;
+  width: calc(190px + 38 * var(--scale-ramp));
+  height: calc(190px + 38 * var(--scale-ramp));
   object-fit: contain;
   pointer-events: none;
   z-index: 2;
@@ -392,7 +394,7 @@
 
 .ctaTitle {
   font-family: var(--font-medium);
-  font-size: 26px;
+  font-size: calc(26px + 5 * var(--scale-ramp));
   font-weight: 500;
   line-height: var(--leading-tight);
   color: var(--color-text);

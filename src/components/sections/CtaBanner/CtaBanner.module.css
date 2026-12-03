@@ -2,9 +2,9 @@
   position: relative;
   display: flex;
   width: 100%;
-  min-height: 420px;
+  min-height: calc(420px + 100 * var(--scale-ramp));
   margin-block: clamp(var(--block-3), 7vw, var(--block-5));
-  padding: 44px var(--block-3);
+  padding: calc(44px + 10 * var(--scale-ramp)) var(--block-3);
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -28,13 +28,17 @@
   --badge-rotate: 21deg;
 }
 
-.lime .badge { right: 15%; bottom: -104px; }
+/* --cta-badge-right lets a page keep the badge near the copy on wide screens. */
+.lime .badge {
+  right: var(--cta-badge-right, 15%);
+  bottom: -104px;
+}
 
 .badge {
   position: absolute;
   bottom: -80px;
   right: 5%;
-  width: clamp(110px, 18vw, 260px);
+  width: clamp(110px, 18vw, calc(260px + 50 * var(--scale-ramp)));
   height: auto;
   object-fit: contain;
   pointer-events: none;
@@ -57,7 +61,7 @@
   z-index: 1;
   display: flex;
   width: 100%;
-  max-width: 750px;
+  max-width: calc(750px + 140 * var(--scale-ramp));
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -84,7 +88,7 @@
 .body {
   font-family: var(--font-body);
   font-size: var(--font-size-lg);
-  max-width: 520px;
+  max-width: calc(520px + 90 * var(--scale-ramp));
   width: 100%;
   font-weight: 400;
   line-height: var(--leading-normal);

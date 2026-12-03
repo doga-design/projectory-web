@@ -18,10 +18,10 @@
 
 .cardWrap {
   /* How far the card overlaps the video; the floater sits on that edge. */
-  --overlap: 130px;
+  --overlap: calc(130px + 26 * var(--scale-ramp));
   position: relative;
   z-index: 1;
-  width: min(480px, 100%);
+  width: min(calc(480px + 96 * var(--scale-ramp)), 100%);
   margin: calc(-1 * var(--overlap)) var(--block-4) 0 auto;
 }
 
@@ -44,7 +44,7 @@
 .quote {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 22px;
+  font-size: calc(22px + 4 * var(--scale-ramp));
   font-weight: 400;
   line-height: var(--leading-loose);
   color: var(--color-text);
@@ -74,7 +74,7 @@
   top: var(--overlap);
   right: -32px;
   translate: 0 -50%;
-  width: 65px;
+  width: calc(65px + 13 * var(--scale-ramp));
   height: auto;
   pointer-events: none;
   rotate: var(--floater-rotate, -30deg);

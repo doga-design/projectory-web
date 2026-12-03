@@ -18,7 +18,7 @@ const ShapeCta = ({ title, body, cta }: ShapeCtaProps) => {
 
   return (
     <section className={styles.section}>
-      <FloatingShapes motionType="arrive" solidShapes />
+      <FloatingShapes motionType="arrive" solidShapes stayNearCopy />
       <div className={styles.content}>
         <h2 className={styles.title}>{title}</h2>
         <p className={styles.body}>{body}</p>

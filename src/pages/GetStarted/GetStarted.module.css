@@ -265,7 +265,9 @@
   z-index: 4;
 }
 
+/* The cards and FAQ grow on wide screens (src/styles/wideScale.module.css); the hero doesn't. */
 .faqAccordion {
+  composes: page from '../../styles/wideScale.module.css';
   display: flex;
   justify-content: center;
   width: 100%;
@@ -279,6 +281,7 @@
 }
 
 .getInTouch {
+  composes: page from '../../styles/wideScale.module.css';
   padding: 50px clamp(var(--space-6), 12.5vw, 180px);
   margin-top: var(--block-5);
   display: flex;
@@ -288,7 +291,9 @@
   box-sizing: border-box;
 }
 
+/* The cards stop growing at their 2240px size. */
 .gitWrapper {
+  composes: holdAt2240 from '../../styles/wideScale.module.css';
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -302,7 +307,7 @@
   flex: 1 1 0;
   width: auto;
   min-width: 0;
-  padding: 60px var(--block-3);
+  padding: calc(60px + 15 * var(--scale-ramp)) var(--block-3);
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -318,18 +323,18 @@
 
 .gitBlock h3 {
   margin: 0 0 var(--space-5);
-  max-width: 320px;
+  max-width: calc(320px + 64 * var(--scale-ramp));
   color: var(--color-text-inverse);
   text-align: center;
   font-family: var(--font-medium);
-  font-size: 40px;
+  font-size: var(--font-size-heading);
   font-weight: 500;
-  line-height: 45px;
+  line-height: calc(45px + 9 * var(--scale-ramp));
 }
 
 .gitBlock p {
   margin: 0 0 var(--block-1);
-  max-width: 330px;
+  max-width: calc(330px + 50 * var(--scale-ramp));
   color: var(--color-text-inverse);
   text-align: center;
   font-feature-settings:
@@ -339,6 +344,15 @@
   font-size: var(--font-size-lg);
   font-weight: 400;
   line-height: var(--leading-normal);
+}
+
+/* Wide screens: the cards and FAQ sit in the page's content column, edges in line with the
+   footer (the cards' column held at its 2240px width). */
+@media (min-width: 2000px) {
+  .gitWrapper,
+  .faqAccordion .faqAccordionInner {
+    max-width: var(--content-width);
+  }
 }
 
 .gitBlockLeft {
