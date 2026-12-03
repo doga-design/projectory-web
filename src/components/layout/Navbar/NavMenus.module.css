@@ -1,0 +1,231 @@
+/* Contents of the desktop navbar dropdowns. The panel chrome (glass, motion) lives in
+   Navbar.module.css; this file only lays out what's inside. */
+
+/* ——— Accents: the four working brand colours ——— */
+.objectiveLink[data-accent='coral'],
+.promo[data-accent='coral'] {
+  --accent: var(--brand-coral);
+}
+
+.objectiveLink[data-accent='teal'],
+.promo[data-accent='teal'] {
+  --accent: var(--brand-teal);
+}
+
+.objectiveLink[data-accent='lime'],
+.promo[data-accent='lime'] {
+  --accent: var(--brand-lime);
+}
+
+.objectiveLink[data-accent='pink'],
+.promo[data-accent='pink'] {
+  --accent: var(--brand-pink);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-2);
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-xs);
+  line-height: 1.3;
+  color: var(--color-text-dim);
+}
+
+/* Shared row link: same 8px hover chip as the top-level nav items. */
+.objectiveLink,
+.allLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.objectiveLink:hover,
+.objectiveLink:focus-visible,
+.allLink:hover,
+.allLink:focus-visible {
+  background-color: var(--neutral-700);
+}
+
+.allLink {
+  display: inline-flex;
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.allLink svg {
+  transition: transform 0.2s ease;
+}
+
+.allLink:hover,
+.allLink:focus-visible {
+  color: var(--color-text);
+}
+
+.allLink:hover svg,
+.allLink:focus-visible svg {
+  transform: translateX(3px);
+}
+
+/* ——— Products ——— */
+.productsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: var(--space-6);
+}
+
+.objectiveList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatch {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.objectiveLink:hover .swatch,
+.objectiveLink:focus-visible .swatch {
+  transform: scale(1.25);
+}
+
+.promos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.promo {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.promo:hover,
+.promo:focus-visible {
+  border-color: var(--accent);
+}
+
+.promoTitle {
+  font-family: var(--font-medium);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.promoBody {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--font-size-s);
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+.promoCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--space-1);
+  font-size: var(--font-size-s);
+  color: var(--accent);
+}
+
+/* ——— Case studies ——— */
+.studyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.studyCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.studyCard:hover,
+.studyCard:focus-visible {
+  background-color: var(--neutral-700);
+}
+
+.studyImageWrap {
+  display: block;
+  overflow: hidden;
+  margin-bottom: var(--space-1);
+  border-radius: var(--radius-sm);
+  aspect-ratio: 4 / 3;
+  background: var(--color-surface);
+}
+
+.studyImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--nav-ease, ease);
+}
+
+.studyCard:hover .studyImage,
+.studyCard:focus-visible .studyImage {
+  transform: scale(1.04);
+}
+
+.studyName {
+  font-size: var(--font-size-s);
+  line-height: 1.25;
+}
+
+.studyTagline {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swatch,
+  .studyImage,
+  .allLink svg {
+    transition: none;
+  }
+
+  .objectiveLink:hover .swatch,
+  .studyCard:hover .studyImage {
+    transform: none;
+  }
+}

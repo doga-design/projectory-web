@@ -1,7 +1,16 @@
-import { useState, useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
-import { FiMenu, FiX } from 'react-icons/fi';
+import {
+  useState,
+  useEffect,
+  useRef,
+  type ButtonHTMLAttributes,
+  type FocusEvent,
+  type PointerEvent,
+  type ReactNode,
+} from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { FiChevronDown, FiMenu, FiX } from 'react-icons/fi';
 import styles from './Navbar.module.css';
+import { CaseStudiesMenu, ProductsMenu } from './NavMenus';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import logo from '@/assets/images/logo.svg';
@@ -10,13 +19,100 @@ import SlideInMenu from '../SlideInMenu/SlideInMenu';
 import CtaButton from '@/components/CtaButton/CtaButton';
 import { useLikedProducts } from '@/context/LikedProductsContext';
 
-const NAV_LINKS = [
+type MenuId = 'products' | 'caseStudies';
+
+/** `menu` gives the item a desktop dropdown; mobile always shows plain links. */
+const NAV_LINKS: readonly { to: string; label: string; menu?: MenuId }[] = [
   { to: '/who-we-are', label: 'Who We Are' },
-  { to: '/products', label: 'Products' },
-  { to: '/case-studies', label: 'Case Studies' },
+  { to: '/products', label: 'Products', menu: 'products' },
+  { to: '/case-studies', label: 'Case Studies', menu: 'caseStudies' },
   { to: '/partners', label: 'Partners' },
   { to: '/pricing', label: 'Pricing' },
-] as const;
+];
+
+const MENUS = { products: ProductsMenu, caseStudies: CaseStudiesMenu };
+
+// Hover intent: a short wait before opening, so sweeping the pointer across the bar
+// doesn't flash menus, and before closing, so the pointer can travel to the panel.
+const MENU_OPEN_DELAY_MS = 90;
+const MENU_CLOSE_DELAY_MS = 180;
+
+/**
+ * Desktop dropdown state. Opens on mouse hover (with intent delays), on click for
+ * touch and keyboard, and closes on Escape, focus leaving, or navigation.
+ */
+function useNavMenus() {
+  const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
+  // Menus render their contents (and load their images) only once first opened.
+  const [visited, setVisited] = useState<Partial<Record<MenuId, true>>>({});
+  const timer = useRef<number | undefined>(undefined);
+  const lastPointer = useRef('');
+  const triggers = useRef<Partial<Record<MenuId, HTMLButtonElement | null>>>({});
+  const { pathname, search } = useLocation();
+
+  const clearTimer = () => window.clearTimeout(timer.current);
+
+  const open = (id: MenuId) => {
+    clearTimer();
+    setOpenMenu(id);
+    setVisited((v) => (v[id] ? v : { ...v, [id]: true }));
+  };
+
+  const close = () => {
+    clearTimer();
+    setOpenMenu(null);
+  };
+
+  // Any navigation closes the open menu; unmounting drops a pending hover timer.
+  useEffect(() => {
+    window.clearTimeout(timer.current);
+    setOpenMenu(null);
+  }, [pathname, search]);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  useEscapeKey(() => {
+    const id = openMenu;
+    close();
+    if (id) triggers.current[id]?.focus();
+  }, openMenu !== null);
+
+  const itemProps = (id: MenuId) => ({
+    onPointerEnter: (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimer();
+      // Moving between triggers while a menu is open switches straight away.
+      if (openMenu) open(id);
+      else timer.current = window.setTimeout(() => open(id), MENU_OPEN_DELAY_MS);
+    },
+    onPointerLeave: (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimer();
+      timer.current = window.setTimeout(() => setOpenMenu(null), MENU_CLOSE_DELAY_MS);
+    },
+    onBlur: (e: FocusEvent<HTMLElement>) => {
+      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) close();
+    },
+  });
+
+  const triggerProps = (id: MenuId) => ({
+    ref: (el: HTMLButtonElement | null) => {
+      triggers.current[id] = el;
+    },
+    onPointerDown: (e: PointerEvent) => {
+      lastPointer.current = e.pointerType;
+    },
+    onClick: () => {
+      // A mouse click on an already hovered-open menu keeps it open; touch and
+      // keyboard (no pointer) toggle.
+      if (lastPointer.current === 'mouse') open(id);
+      else if (openMenu === id) close();
+      else open(id);
+      lastPointer.current = '';
+    },
+  });
+
+  return { openMenu, visited, close, itemProps, triggerProps };
+}
 
 type NavIslandProps = {
   variant: 'like' | 'menu';
@@ -53,6 +149,7 @@ const Navbar = () => {
   const [heartPulse, setHeartPulse] = useState(false);
   const { likedProducts } = useLikedProducts();
   const prevLikedCount = useRef(0);
+  const menus = useNavMenus();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -135,11 +232,40 @@ const Navbar = () => {
               <div className={styles.navEnd}>
                 <div className={styles.navRight}>
                   <ul className={styles.desktopNav}>
-                    {NAV_LINKS.map(({ to, label }) => (
-                      <li key={to}>
-                        <Link to={to}>{label}</Link>
-                      </li>
-                    ))}
+                    {NAV_LINKS.map(({ to, label, menu }) => {
+                      if (!menu) {
+                        return (
+                          <li key={to}>
+                            <Link to={to} className={styles.navLink}>
+                              {label}
+                            </Link>
+                          </li>
+                        );
+                      }
+                      const Menu = MENUS[menu];
+                      const isOpen = menus.openMenu === menu;
+                      const panelId = `nav-menu-${menu}`;
+                      return (
+                        <li key={to} {...menus.itemProps(menu)}>
+                          <button
+                            type="button"
+                            className={`${styles.navLink} ${styles.menuTrigger}${isOpen ? ` ${styles.menuTriggerOpen}` : ''}`}
+                            aria-expanded={isOpen}
+                            aria-controls={panelId}
+                            {...menus.triggerProps(menu)}
+                          >
+                            {label}
+                            <FiChevronDown className={styles.menuChevron} aria-hidden="true" />
+                          </button>
+                          <div
+                            id={panelId}
+                            className={`${styles.menuPanel}${isOpen ? ` ${styles.menuPanelOpen}` : ''}`}
+                          >
+                            {menus.visited[menu] && <Menu onNavigate={menus.close} />}
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ul>
 
                   <div className={styles.navActions}>
