@@ -17,7 +17,7 @@ export function ProductsMenu({ onNavigate }: MenuProps) {
   return (
     <div className={styles.productsLayout}>
       <div>
-        <p className={styles.eyebrow}>Browse by objective</p>
+        <p className={styles.eyebrow}>Browse by Objective</p>
         <ul className={styles.objectiveList}>
           {objectives.map((tag) => (
             <li key={tag.value}>

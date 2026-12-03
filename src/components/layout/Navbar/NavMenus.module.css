@@ -10,12 +10,15 @@
   --accent: var(--brand-teal);
 }
 
+/* The site's eyebrow style (brand colour, body face, title case), at nav scale. */
 .eyebrow {
   margin: 0 0 var(--space-2);
   padding: 0 var(--space-3);
-  font-size: var(--font-size-xs);
-  line-height: 1.3;
-  color: var(--color-text-dim);
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  font-weight: 400;
+  line-height: var(--leading-relaxed);
+  color: var(--brand-lime);
 }
 
 /* Shared row link: same 8px hover chip as the top-level nav items. */
@@ -91,17 +94,22 @@
   flex-direction: column;
   gap: 6px;
   padding: var(--space-4);
-  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-text);
   text-decoration: none;
-  transition: border-color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
-.promo:hover,
+/* Same hover as the site's other dark cards (CyclingCards): a lighter surface. */
 .promo:focus-visible {
-  border-color: var(--accent);
+  background: var(--color-surface-hover);
+}
+
+@media (hover: hover) {
+  .promo:hover {
+    background: var(--color-surface-hover);
+  }
 }
 
 .promoTitle {
