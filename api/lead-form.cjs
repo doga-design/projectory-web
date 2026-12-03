@@ -3,7 +3,8 @@
  *
  * Receives the website's lead forms (Contact, Estimate request, footer Intro
  * deck, Partners page Apply overlay) and records each one in Pipedrive:
- *   1. drops spam (hidden honeypot field filled, or filled in too fast)
+ *   1. drops spam (honeypot filled, filled in too fast, throwaway email,
+ *      links in the name/company, or a link-stuffed message; see Spam rules)
  *   2. validates the form
  *   3. organization: reuses one with the exact company name, else creates it
  *   4. person: reuses one with the exact email (filling in a missing name,
@@ -13,8 +14,8 @@
  *
  * If this function can't deliver (not configured, Pipedrive down, bad token),
  * the form shows an error asking the visitor to retry or email us. There is no
- * browser-side backup: a key the browser holds is public, and bots used the
- * old Web3Forms one to skip these spam checks.
+ * browser-side backup: a key the browser holds is public, so anyone could use
+ * the old Web3Forms one to skip these spam checks.
  *
  * Environment Variables Required (Vercel project settings; never in code):
  * - PIPEDRIVE_COMPANY_DOMAIN: the "yourcompany" in yourcompany.pipedrive.com
@@ -98,7 +99,32 @@ const CONTEXT = [
   { key: "referrer", label: "Referrer" },
 ];
 
-const MIN_FILL_MS = 1000;
+// ── Spam rules ───────────────────────────────────────────────────────────────
+// A match is dropped silently (the bot is told it worked) and logged with its
+// reason, so a real lead caught by mistake shows up in the logs.
+
+// Least time a person needs, from the form appearing to sending it. The footer
+// form is one (often autofilled) email field; the others have several fields.
+const MIN_FILL_MS = { "intro-deck": 2000 };
+const DEFAULT_MIN_FILL_MS = 3000;
+
+// Throwaway inbox services. Nobody asks for a quote from one. Subdomains match too.
+const DISPOSABLE_EMAIL_DOMAINS = new Set([
+  "10minutemail.com", "20minutemail.com", "discard.email", "dispostable.com",
+  "emailondeck.com", "fakeinbox.com", "getnada.com", "guerrillamail.com",
+  "guerrillamail.net", "guerrillamail.org", "guerrillamailblock.com",
+  "maildrop.cc", "mailinator.com", "mailnesia.com", "mintemail.com",
+  "mohmal.com", "mytemp.email", "sharklasers.com", "spam4.me", "tempail.com",
+  "tempmail.com", "tempmail.net", "temp-mail.org", "temp-mail.io",
+  "tempmailo.com", "throwawaymail.com", "trashmail.com", "trashmail.de",
+  "yopmail.com", "yopmail.net",
+]);
+
+// A link in any form ("http://", "www.", forum [url] tags, HTML anchors).
+const LINK_RE = /\bhttps?:\/\/|\bwww\.|\[url[=\]]|<a\s/gi;
+// A real enquiry may include a site or two; three or more is link spam.
+const MAX_LINKS_IN_MESSAGE = 2;
+
 const FIELD_CACHE_MS = 10 * 60 * 1000;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -313,7 +339,29 @@ function spamReason(body) {
 
   // Measured by the browser itself, so a wrong visitor clock can't matter.
   const elapsed = Number(body.elapsedMs);
-  if (!Number.isFinite(elapsed) || elapsed < MIN_FILL_MS) return "too fast";
+  const minFill = MIN_FILL_MS[body.form] ?? DEFAULT_MIN_FILL_MS;
+  if (!Number.isFinite(elapsed) || elapsed < minFill) return "too fast";
+
+  const fields = isRecord(body.fields) ? body.fields : {};
+
+  const domain = str(fields.email, 254).toLowerCase().split("@")[1] || "";
+  const disposable = [...DISPOSABLE_EMAIL_DOMAINS].find(
+    (d) => domain === d || domain.endsWith(`.${d}`)
+  );
+  // The domain of a throwaway service isn't personal data, so it can be logged.
+  if (disposable) return `disposable email (${disposable})`;
+
+  // People don't put links in their name; spam bots do. A company field may
+  // legitimately hold "www.acme.com", so only full URLs and link tags count there.
+  const countLinks = (v) => (str(v, 5000).match(LINK_RE) || []).length;
+  const companyHasUrl = /\bhttps?:\/\/|\[url[=\]]|<a\s/i.test(str(fields.company, 200));
+  if (countLinks(fields.name) || companyHasUrl) {
+    return "link in name or company";
+  }
+  if (countLinks(fields.message) > MAX_LINKS_IN_MESSAGE) {
+    return "too many links in message";
+  }
+
   return null;
 }
 
@@ -531,7 +579,8 @@ async function handler(req, res) {
   // Bots get a normal-looking success so they learn nothing.
   const spam = spamReason(body);
   if (spam) {
-    console.warn(`[lead-form] dropped as spam (${spam})`);
+    const form = FORM_LABELS[body.form] ? body.form : "unknown";
+    console.warn(`[lead-form] dropped as spam (${spam}) form=${form}`);
     return res.status(200).json({ ok: true });
   }
 

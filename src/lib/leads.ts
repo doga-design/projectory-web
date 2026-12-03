@@ -1,7 +1,7 @@
 // Sends a website lead to /api/lead-form, which creates it in Pipedrive (see api/lead-form.cjs).
 //
-// There is no client-side backup: any key the browser holds is public, and bots used the old
-// Web3Forms one to skip the spam checks. If the lead can't be saved, the form says so and the
+// There is no client-side backup: any key the browser holds is public, so anyone could use the
+// old Web3Forms one to skip the spam checks. If the lead can't be saved, the form says so and the
 // visitor can retry or email us; the server logs the failure.
 
 import { CONTACT_EMAIL } from '@/config/site';

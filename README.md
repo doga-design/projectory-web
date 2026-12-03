@@ -111,10 +111,15 @@ links to the contact form with `?source=register-deal`, which tags the lead.
 the `PIPEDRIVE_*` variables not set), the form shows an error asking the visitor to
 retry or email info@projectory.live, and the function logs the failure. There used to
 be a browser-side Web3Forms email backup; it was removed because its key had to live
-in the page, and bots used it to skip the spam checks. Don't add a backup that puts a
-key in the browser. Bots are dropped by a hidden honeypot field, a minimum fill time,
-and the Vercel Firewall (Bot Protection plus a rate limit on `POST /api/lead-form`,
-set in the dashboard, not in this repo).
+in the page, where anyone could use it to skip the spam checks. Don't add a backup that
+puts a key in the browser.
+
+**Spam.** `api/lead-form.cjs` silently drops (and logs, with the reason) submissions
+that fill the hidden honeypot field, arrive faster than a person could fill the form
+(3s; 2s for the footer), use a throwaway email service, put a URL in the name or
+company, or stuff the message with links. The Vercel Firewall adds Bot Protection
+and a rate limit on `POST /api/lead-form` (set in the dashboard, not in this repo).
+To see what was dropped: `vercel logs --since 7d --query 'requestPath:"/api/lead-form"'`.
 
 **It only runs on Vercel.** `npm run dev` has no local backend for it (unlike the
 activity endpoints, which Vite proxies straight to Apps Script), so the forms show
