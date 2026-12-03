@@ -286,36 +286,43 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   text-align: left;
-  opacity: 0;
+  /* The glass itself never fades: while an element with backdrop-filter is
+     below full opacity, Chrome skips the blur, so the page shows through sharp
+     and the blur pops in at the end. The panel switches instantly; only its
+     contents (.menuContent) animate. */
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(-6px);
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease,
-    visibility 0s linear 0.2s;
 }
 
 /* Invisible bridge over the gap and the shell's bottom padding, so the pointer
-   can travel from the trigger to the panel without leaving the item. */
+   can travel from the trigger to the panel without leaving the item. It stops
+   just short of the nav row (the chips overhang the row by ~2px), so it never
+   covers the bottom edge of the other items. */
 .menuPanel::before {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
   bottom: 100%;
-  height: calc(var(--menu-gap) + var(--nav-pad) + 2px);
+  height: calc(var(--menu-gap) + var(--nav-pad) - 2px);
 }
 
 .menuPanelOpen {
-  opacity: 1;
   visibility: visible;
   pointer-events: auto;
+}
+
+.menuContent {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.menuPanelOpen .menuContent {
+  opacity: 1;
   transform: translateY(0);
   transition:
-    opacity var(--nav-open-motion),
-    transform var(--nav-open-motion),
-    visibility 0s;
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
 .navActions {
@@ -785,9 +792,10 @@
     transform: none;
   }
 
-  .menuPanel {
+  .menuContent,
+  .menuPanelOpen .menuContent {
     transform: none;
-    transition-duration: 0.01ms;
+    transition: none;
   }
 
   .menuChevron {

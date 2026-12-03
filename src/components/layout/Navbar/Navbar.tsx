@@ -271,7 +271,9 @@ const Navbar = () => {
                             id={panelId}
                             className={`${styles.menuPanel}${isOpen ? ` ${styles.menuPanelOpen}` : ''}`}
                           >
-                            {menus.visited[menu] && <Menu onNavigate={menus.close} />}
+                            <div className={styles.menuContent}>
+                              {menus.visited[menu] && <Menu onNavigate={menus.close} />}
+                            </div>
                           </div>
                         </li>
                       );
