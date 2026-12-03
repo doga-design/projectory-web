@@ -11,11 +11,10 @@
   color: var(--color-text-inverse);
 }
 
-/* Wide screens: the band stays full width; its content widens from 1640px at 2000px (as below)
-   to 2000px at 2560px, then holds, so the form stays wider than the page column but closer in. */
+/* Wide screens: the band stays full width; its content sits in the footer's width. */
 @media (min-width: 2000px) {
   .contactWrapper {
-    padding-inline: calc((100% - 1640px - 360 * var(--wide-ramp)) / 2);
+    padding-inline: calc((100% - var(--content-width)) / 2);
   }
 }
 
