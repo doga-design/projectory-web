@@ -103,14 +103,28 @@
   border: var(--nav-glass-border);
   background: var(--nav-glass-bg);
   box-shadow: var(--nav-glass-shadow);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   transition:
     background 0.3s ease,
     box-shadow 0.3s ease,
     min-height var(--nav-motion),
     border-radius var(--nav-motion),
     padding var(--nav-close-motion);
+}
+
+/* The shell's blur sits on a layer behind its contents rather than on the shell
+   itself. A backdrop-filter on the shell would make it the "backdrop root" for
+   everything inside, so the dropdown panel (a descendant) couldn't blur the page
+   and its glass would render wrong. Painted under the shell's own background,
+   so the bar looks exactly as before. */
+.navShell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .navCluster.expanded .navShell {
@@ -253,9 +267,8 @@
 
 /* ——— Desktop dropdown panel ———
    Spans the nav island's width, just under it. Positioned against .navShell
-   (the <li> stays static). Solid, not glass: inside the shell's backdrop-filter,
-   Chrome can't blur the page for a child, and even a 96% alpha background
-   renders see-through enough to show page text behind the menu. */
+   (the <li> stays static). Same glass as the bar: background, blur, border,
+   shadow, and the darker tint once scrolled (see .scrolled below). */
 .menuPanel {
   --menu-gap: 8px;
 
@@ -268,8 +281,10 @@
   padding: var(--space-5);
   border: var(--nav-glass-border);
   border-radius: var(--nav-radius);
-  background: var(--neutral-900);
+  background: var(--nav-glass-bg);
   box-shadow: var(--nav-glass-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   text-align: left;
   opacity: 0;
   visibility: hidden;
@@ -590,7 +605,8 @@
 }
 
 .scrolled .navShell,
-.scrolled .navIsland {
+.scrolled .navIsland,
+.scrolled .menuPanel {
   background: rgba(19, 19, 19, 0.92);
 }
 
