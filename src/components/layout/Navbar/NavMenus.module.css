@@ -95,20 +95,23 @@
   gap: 6px;
   padding: var(--space-4);
   border-radius: var(--radius-sm);
-  background: var(--color-surface);
+  /* Translucent, not a solid surface: on the glass panel a solid fill can match
+     whatever is blurred behind and vanish. */
+  background: var(--alpha-white-12);
   color: var(--color-text);
   text-decoration: none;
   transition: background-color 0.2s ease;
 }
 
-/* Same hover as the site's other dark cards (CyclingCards): a lighter surface. */
+/* The site's hover for things on dark overlays (e.g. the lightbox close button):
+   12% white, up to 20%. */
 .promo:focus-visible {
-  background: var(--color-surface-hover);
+  background: var(--alpha-white-20);
 }
 
 @media (hover: hover) {
   .promo:hover {
-    background: var(--color-surface-hover);
+    background: var(--alpha-white-20);
   }
 }
 
