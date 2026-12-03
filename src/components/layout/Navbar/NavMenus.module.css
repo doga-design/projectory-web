@@ -2,24 +2,12 @@
    Navbar.module.css; this file only lays out what's inside. */
 
 /* ——— Accents: the four working brand colours ——— */
-.objectiveLink[data-accent='coral'],
 .promo[data-accent='coral'] {
   --accent: var(--brand-coral);
 }
 
-.objectiveLink[data-accent='teal'],
 .promo[data-accent='teal'] {
   --accent: var(--brand-teal);
-}
-
-.objectiveLink[data-accent='lime'],
-.promo[data-accent='lime'] {
-  --accent: var(--brand-lime);
-}
-
-.objectiveLink[data-accent='pink'],
-.promo[data-accent='pink'] {
-  --accent: var(--brand-pink);
 }
 
 .eyebrow {
@@ -86,20 +74,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.swatch {
-  flex-shrink: 0;
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-  background: var(--accent);
-  transition: transform 0.2s ease;
-}
-
-.objectiveLink:hover .swatch,
-.objectiveLink:focus-visible .swatch {
-  transform: scale(1.25);
 }
 
 .promos {
@@ -218,13 +192,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .swatch,
   .studyImage,
   .allLink svg {
     transition: none;
   }
 
-  .objectiveLink:hover .swatch,
   .studyCard:hover .studyImage {
     transform: none;
   }

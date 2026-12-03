@@ -10,9 +10,6 @@ type MenuProps = {
   onNavigate: () => void;
 };
 
-// The four working brand accents, cycled over the objective swatches.
-const ACCENTS = ['coral', 'teal', 'lime', 'pink'] as const;
-
 const objectives = productTags.filter((tag) => tag.value !== 'All Products');
 
 /** Products dropdown: the catalogue's objective filters, plus the custom-product and Product Finder cards. */
@@ -22,15 +19,13 @@ export function ProductsMenu({ onNavigate }: MenuProps) {
       <div>
         <p className={styles.eyebrow}>Browse by objective</p>
         <ul className={styles.objectiveList}>
-          {objectives.map((tag, i) => (
+          {objectives.map((tag) => (
             <li key={tag.value}>
               <Link
                 to={`/products?tag=${encodeURIComponent(tag.value)}#tagContent`}
                 className={styles.objectiveLink}
-                data-accent={ACCENTS[i % ACCENTS.length]}
                 onClick={onNavigate}
               >
-                <span className={styles.swatch} aria-hidden="true" />
                 {tag.label}
               </Link>
             </li>
