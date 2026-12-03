@@ -5,7 +5,7 @@
   width: 100%;
   margin-top: 0;
   margin-bottom: 0;
-  gap: 32px;
+  gap: calc(32px + 6 * var(--scale-ramp));
 }
 
 .header {
@@ -36,9 +36,9 @@
   max-width: none;
   width: 100%;
   font-family: var(--font-medium);
-  font-size: 44px;
+  font-size: calc(44px + 9 * var(--scale-ramp));
   font-weight: 500;
-  line-height: 48px;
+  line-height: calc(48px + 10 * var(--scale-ramp));
   color: var(--color-text);
   text-align: center;
   white-space: pre-line;
@@ -152,7 +152,7 @@
 
 @media (min-width: 769px) {
   .panel {
-    min-height: 420px;
+    min-height: calc(420px + 175 * var(--scale-ramp));
   }
 
   .panelInner {
@@ -161,7 +161,7 @@
   }
 
   .media {
-    height: 420px;
+    height: calc(420px + 175 * var(--scale-ramp));
     aspect-ratio: auto;
   }
 
@@ -184,7 +184,7 @@
 .heading {
   margin: 0;
   font-family: var(--font-medium);
-  font-size: 34px;
+  font-size: calc(34px + 7 * var(--scale-ramp));
   font-weight: 500;
   line-height: var(--leading-snug);
   white-space: pre-line;
@@ -229,7 +229,7 @@
   align-items: baseline;
   gap: 3px;
   font-family: var(--font-medium);
-  font-size: clamp(var(--font-size-xl), 2.4vw, 33px);
+  font-size: clamp(var(--font-size-xl), 2.4vw, calc(33px + 7 * var(--scale-ramp)));
   font-weight: 500;
   line-height: normal;
   color: var(--color-text);

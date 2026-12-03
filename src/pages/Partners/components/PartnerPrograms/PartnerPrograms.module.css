@@ -46,11 +46,14 @@
   width: 100%;
 }
 
+/* Wide screens: the cards stop growing at their 2240px size, at the column's 2240px width. */
 .cards {
+  composes: holdAt2240 from '../../../../styles/wideScale.module.css';
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
   width: 100%;
+  max-width: var(--content-width);
 }
 
 @media (max-width: 1024px) {

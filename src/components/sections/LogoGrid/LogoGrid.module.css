@@ -1,6 +1,6 @@
 .section {
   /* Component token: logo height, retuned at the tablet breakpoint. */
-  --logo-height: 40px;
+  --logo-height: calc(40px + 8 * var(--scale-ramp));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -24,7 +24,7 @@
   justify-content: center;
   gap: var(--block-1) var(--block-2);
   /* Wraps 8 logos into two even rows of 4 on desktop, as on tablet. */
-  max-width: 960px;
+  max-width: calc(960px + 190 * var(--scale-ramp));
   margin: 0;
   padding: 0;
   list-style: none;

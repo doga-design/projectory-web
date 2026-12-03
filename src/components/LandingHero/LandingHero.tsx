@@ -20,6 +20,7 @@ interface LandingHeroProps {
   flipMidRight?: boolean;
   solidShapes?: boolean;
   swapSidesOnMobile?: boolean;
+  stayNearCopy?: boolean;
   /** Session-once entrance key (e.g. "products"). Omit to skip entrance. */
   entranceKey?: string;
 }
@@ -37,6 +38,7 @@ const LandingHero = ({
   flipMidRight,
   solidShapes,
   swapSidesOnMobile,
+  stayNearCopy,
   entranceKey,
 }: LandingHeroProps) => {
   const entrance = usePageEntrance(entranceKey ?? '');
@@ -51,6 +53,7 @@ const LandingHero = ({
         flipMidRight={flipMidRight}
         solidShapes={solidShapes}
         swapSidesOnMobile={swapSidesOnMobile}
+        stayNearCopy={stayNearCopy}
       />
 
       <div className={styles.content}>

@@ -1,4 +1,6 @@
 .partnersPage {
+  /* Grows on wide screens: see src/styles/wideScale.module.css. */
+  composes: page from '../../styles/wideScale.module.css';
   width: 100%;
   min-height: 100vh;
   background: var(--color-bg);
@@ -11,11 +13,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 190px;
+  gap: calc(190px + 48 * var(--scale-ramp));
   width: 100%;
-  max-width: 1200px;
+  max-width: calc(var(--content-width) + 100px);
   margin: 0 auto;
-  padding: 160px 50px var(--block-4);
+  padding: calc(160px + 40 * var(--scale-ramp)) 50px var(--block-4);
+}
+
+/* Wide screens: the lime banner's badge keeps its 2000px distance from the copy (15% of the band
+   there) instead of drifting toward the screen edge, and moves out a little as the page grows. */
+@media (min-width: 2000px) {
+  .partnersPage {
+    --cta-badge-right: calc(50% - 700px - 120 * var(--scale-ramp));
+  }
 }
 
 @media (max-width: 768px) {

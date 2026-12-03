@@ -153,7 +153,7 @@
 .cardOpen .cardTitle {
   max-width: 7.5em;
   font-family: var(--font-medium);
-  font-size: 38px;
+  font-size: var(--font-size-statement);
   font-weight: 500;
   line-height: var(--leading-tight);
 }
@@ -163,7 +163,7 @@
   padding-top: var(--block-1);
   font-family: var(--font-body);
   font-size: var(--font-size-md);
-  line-height: 24px;
+  line-height: calc(24px + 4 * var(--scale-ramp));
   font-feature-settings:
     'liga' off,
     'clig' off;

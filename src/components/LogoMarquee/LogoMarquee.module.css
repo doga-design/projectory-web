@@ -1,6 +1,6 @@
 .band {
   /* Component tokens: logo geometry, retuned at the tablet breakpoint. */
-  --logo-height: 40px;
+  --logo-height: calc(40px + 8 * var(--scale-ramp));
   --logo-gap: var(--block-4);
   width: 100%;
   /* Room above and below for a nudged logo (the mask clips to this box); the

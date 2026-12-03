@@ -56,6 +56,8 @@ interface FloatingShapesProps {
   flipMidRight?: boolean;
   solidShapes?: boolean;
   swapSidesOnMobile?: boolean;
+  /** Wide screens: keep the shapes around the section's copy instead of at the screen edges. */
+  stayNearCopy?: boolean;
 }
 
 /**
@@ -70,6 +72,7 @@ const FloatingShapes = ({
   flipMidRight = false,
   solidShapes = false,
   swapSidesOnMobile = false,
+  stayNearCopy = false,
 }: FloatingShapesProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const arriving = motionType === 'arrive';
@@ -108,7 +111,9 @@ const FloatingShapes = ({
   return (
     <div
       ref={containerRef}
-      className={`${styles.container}${arriving ? ` ${styles.arriving}` : ''}`}
+      className={`${styles.container}${arriving ? ` ${styles.arriving}` : ''}${
+        stayNearCopy ? ` ${styles.nearCopy}` : ''
+      }`}
     >
       <motion.img
         src={shapes.upper}

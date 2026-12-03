@@ -104,8 +104,8 @@
    cards. */
 .description {
   /* Narrow enough that even All Products' short copy breaks onto two lines, wide enough that every
-     objective's copy stays on two. */
-  max-width: 650px;
+     objective's copy stays on two. Grows with the text on wide screens (32.5em of --font-size-lg). */
+  max-width: calc(650px + 97.5 * var(--scale-ramp));
   margin: var(--space-4) auto var(--block-2);
   font-family: var(--font-body);
   font-size: var(--font-size-lg);

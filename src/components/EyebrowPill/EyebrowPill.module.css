@@ -11,7 +11,7 @@
   color: var(--white);
   text-align: center;
   font-family: 'FounderGrotesk_Regular', sans-serif;
-  font-size: 18px;
+  font-size: var(--font-size-md);
   font-weight: 400;
   font-feature-settings:
     'liga' off,
