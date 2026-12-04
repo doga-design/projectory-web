@@ -22,7 +22,7 @@
 }
 
 /* Shared row link: same 8px hover chip as the top-level nav items. */
-.objectiveLink,
+.menuLink,
 .allLink {
   display: flex;
   align-items: center;
@@ -36,8 +36,8 @@
   transition: background-color 0.2s ease;
 }
 
-.objectiveLink:hover,
-.objectiveLink:focus-visible,
+.menuLink:hover,
+.menuLink:focus-visible,
 .allLink:hover,
 .allLink:focus-visible {
   background-color: var(--neutral-700);
@@ -63,9 +63,9 @@
   transform: translateX(3px);
 }
 
-/* ——— Products ——— */
-/* The objective list takes the width it needs; the cards fill the rest. */
-.productsLayout {
+/* ——— Layout ———
+   Both menus: a list that takes the width it needs, and featured cards filling the rest. */
+.menuLayout {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: var(--space-7);
@@ -82,6 +82,7 @@
   list-style: none;
 }
 
+/* ——— Products ——— */
 .promos {
   display: flex;
   flex-direction: column;
@@ -142,9 +143,21 @@
 }
 
 /* ——— Case studies ——— */
+.linkList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Lines up with the card images rather than the link text. */
+.cardsEyebrow {
+  padding: 0 var(--space-2);
+}
+
+/* Featured studies: same chip hover as the links, image zooms slightly. */
 .studyGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
   margin: 0;
   padding: 0;
@@ -173,7 +186,7 @@
   overflow: hidden;
   margin-bottom: var(--space-1);
   border-radius: var(--radius-sm);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   background: var(--color-surface);
 }
 
@@ -191,7 +204,7 @@
 }
 
 .studyName {
-  font-size: var(--font-size-s);
+  font-size: 1rem;
   line-height: 1.25;
 }
 
@@ -200,7 +213,7 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-s);
   line-height: 1.35;
   color: var(--color-text-muted);
 }
@@ -211,7 +224,8 @@
     transition: none;
   }
 
-  .studyCard:hover .studyImage {
+  .studyCard:hover .studyImage,
+  .studyCard:focus-visible .studyImage {
     transform: none;
   }
 }

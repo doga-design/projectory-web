@@ -12,6 +12,7 @@ import Button from '@/components/Button/Button';
 import HoneypotField from '@/components/HoneypotField/HoneypotField';
 import { useLeadForm } from '@/hooks/useLeadForm';
 import { leadErrorMessage } from '@/lib/leads';
+import { caseStudyEventTypes } from '@/data/caseStudies';
 
 const Footer = () => {
   const [introDeckEmail, setIntroDeckEmail] = useState('');
@@ -98,10 +99,11 @@ const Footer = () => {
         {/* Column 3: Case Studies + Overview */}
         <div className={styles.footerColumn}>
           <h4 className={styles.columnHeading}>Case Studies</h4>
-          <Link to="/case-study/cibc-global-leadership-summit">Leadership Summit</Link>
-          <Link to="/case-study/surescripts-sales-kickoff">Sales Kick-Off</Link>
-          <Link to="/case-study/pcma-2024-cema-summit">Industry Event</Link>
-          <Link to="/case-study/deloitte-connect-2024">User conference</Link>
+          {caseStudyEventTypes.map(({ label, id }) => (
+            <Link key={id} to={`/case-study/${id}`}>
+              {label}
+            </Link>
+          ))}
 
           <h4 className={`${styles.columnHeading} ${styles.subHeading}`}>Overview</h4>
           <Link to="/who-we-are">Who we are</Link>

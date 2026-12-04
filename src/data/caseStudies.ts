@@ -358,3 +358,12 @@ export const caseStudiesData = [
     ],
   },
 ];
+
+/** Case studies by the kind of event they were, as listed in the footer and the navbar's
+    Case Studies menu. */
+export const caseStudyEventTypes = [
+  { label: 'Leadership Summit', id: 'cibc-global-leadership-summit' },
+  { label: 'Sales Kick-Off', id: 'surescripts-sales-kickoff' },
+  { label: 'Industry Event', id: 'pcma-2024-cema-summit' },
+  { label: 'User Conference', id: 'deloitte-connect-2024' },
+] as const;

@@ -25,6 +25,10 @@
   padding: 0;
   background: transparent;
   pointer-events: none;
+  /* The full-width bar is the query container (not .navCluster), so the cluster
+     is free to size itself to its contents. */
+  container-type: inline-size;
+  container-name: nav;
 }
 
 .menuOverlay {
@@ -64,7 +68,6 @@
 .navCluster {
   --nav-control: 36px;
   --nav-island-size: calc(var(--nav-control) + 2 * var(--nav-pad));
-  --nav-mobile-at: 760px;
 
   pointer-events: auto;
   position: relative;
@@ -73,10 +76,14 @@
   align-items: flex-start;
   justify-content: center;
   gap: var(--nav-gap);
-  width: min(840px, calc(100% - 48px));
+  /* Desktop: at least 840px, and wider whenever its contents need it (e.g. once the
+     liked-products heart appears), so nothing ever spills out of the bar. Below
+     928px of screen (see the container queries) it becomes the mobile bar; the
+     desktop contents need ~870px plus the 48px side margin. */
+  width: max-content;
+  min-width: min(840px, calc(100% - 48px));
+  max-width: calc(100% - 48px);
   margin: 18px auto 0;
-  container-type: inline-size;
-  container-name: nav;
   transition: gap var(--nav-close-motion);
 }
 
@@ -328,7 +335,9 @@
 .navActions {
   display: flex;
   align-items: center;
-  gap: 22px;
+  --nav-actions-gap: 22px;
+
+  gap: var(--nav-actions-gap);
   margin-left: 8px;
   flex-shrink: 0;
 }
@@ -497,6 +506,32 @@
   animation: likeButtonExit 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
+/* In the desktop bar, the heart's slot also opens and closes, so the bar widens
+   and narrows smoothly with it instead of jumping. */
+@keyframes likeSlotOpen {
+  from {
+    margin-left: calc(-1 * (36px + var(--nav-actions-gap)));
+  }
+}
+
+@keyframes likeSlotClose {
+  to {
+    margin-left: calc(-1 * (36px + var(--nav-actions-gap)));
+  }
+}
+
+.slideInToggleBtn.likeButtonReveal {
+  animation:
+    likeButtonReveal 0.45s cubic-bezier(0.34, 1.45, 0.64, 1) both,
+    likeSlotOpen 0.45s var(--nav-ease) both;
+}
+
+.slideInToggleBtn.likeButtonExit {
+  animation:
+    likeButtonExit 0.2s cubic-bezier(0.4, 0, 0.2, 1) both,
+    likeSlotClose 0.16s var(--nav-ease) both;
+}
+
 .heartPulse {
   animation: heartPulse 0.36s cubic-bezier(0.34, 1.45, 0.64, 1);
 }
@@ -621,7 +656,13 @@
   background: var(--white);
 }
 
-@container nav (max-width: 760px) {
+@container nav (max-width: 927px) {
+  .navCluster {
+    width: calc(100% - 48px);
+    min-width: 0;
+    max-width: none;
+  }
+
   .navShell,
   .navIsland {
     --nav-pad: 10px;
@@ -736,7 +777,7 @@
   display: inline-flex;
 }
 
-@media (min-width: 809px) {
+@container nav (min-width: 928px) {
   .menuOverlay.open,
   .mobileMenu.open {
     opacity: 0;
@@ -777,6 +818,8 @@
 @media (prefers-reduced-motion: reduce) {
   .likeButtonReveal,
   .likeButtonExit,
+  .slideInToggleBtn.likeButtonReveal,
+  .slideInToggleBtn.likeButtonExit,
   .heartPulse {
     animation: none;
   }
