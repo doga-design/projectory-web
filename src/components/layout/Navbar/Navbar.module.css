@@ -594,7 +594,10 @@
 .mobileMenu.open {
   pointer-events: auto;
   flex: 0 0 auto;
-  max-height: 400px;
+  /* Room for an expanded section; scrolls inside the sheet on short screens. */
+  max-height: calc(100dvh - 140px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   opacity: 1;
   transform: translateY(0);
   transition:
@@ -631,6 +634,82 @@
   font-feature-settings:
     'liga' off,
     'clig' off;
+}
+
+/* Expandable sections (Products, Case Studies): same links as the desktop dropdowns. */
+.mobileMenu .mobileItem {
+  align-self: stretch;
+}
+
+/* Full-width row, set like the menu's links, with the chevron at the far end.
+   Vertical padding grows the tap target; the negative margin keeps the spacing. */
+.mobileToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin: -10px 0;
+  padding: 10px 0;
+  border: none;
+  background: none;
+  color: var(--white);
+  font-family: 'FounderGrotesk_Regular', sans-serif;
+  font-size: 20px;
+  line-height: 23px;
+  text-align: left;
+  font-feature-settings:
+    'liga' off,
+    'clig' off;
+}
+
+.mobileToggle .menuChevron {
+  font-size: 20px;
+}
+
+.mobileToggle[aria-expanded='true'] .menuChevron {
+  transform: rotate(180deg);
+}
+
+/* Collapses to nothing (and out of the tab order) when closed. */
+.mobileSub {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--nav-close-motion),
+    visibility 0s linear 0.45s;
+}
+
+.mobileSubOpen {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--nav-open-motion),
+    visibility 0s;
+}
+
+.mobileSubInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mobileMenu .mobileSubList {
+  gap: 12px;
+  padding: 14px 0 4px;
+}
+
+.mobileMenu .mobileSubList a {
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+}
+
+.mobileMenu .mobileSubList .mobileAllLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--white);
 }
 
 .mobileCtaButton {
@@ -690,7 +769,7 @@
     flex: 1 1 auto;
     width: auto;
     padding: 18px;
-    max-height: 520px;
+    max-height: calc(100dvh - 36px);
     transition:
       background 0.3s ease,
       box-shadow 0.3s ease,
@@ -841,7 +920,9 @@
     transition: none;
   }
 
-  .menuChevron {
+  .menuChevron,
+  .mobileSub,
+  .mobileSubOpen {
     transition-duration: 0.01ms;
   }
 

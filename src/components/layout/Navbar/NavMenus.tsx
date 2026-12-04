@@ -1,16 +1,15 @@
 import { Link } from 'react-router-dom';
 import { FiArrowRight } from 'react-icons/fi';
 import CloudinaryImage from '@/components/CloudinaryImage/CloudinaryImage';
-import { caseStudiesData, caseStudyEventTypes } from '@/data/caseStudies';
-import { ctaPair, featuredStudy, productTags } from '@/pages/Products/productsData';
+import { caseStudiesData } from '@/data/caseStudies';
+import { ctaPair, featuredStudy } from '@/pages/Products/productsData';
+import { objectiveHref, objectives } from './navMenuLinks';
 import styles from './NavMenus.module.css';
 
 type MenuProps = {
   /** Called when a link in the menu is followed, so the navbar can close it. */
   onNavigate: () => void;
 };
-
-const objectives = productTags.filter((tag) => tag.value !== 'All Products');
 
 /** Products dropdown: the catalogue's objective filters, plus the custom-product and Product Finder cards. */
 export function ProductsMenu({ onNavigate }: MenuProps) {
@@ -21,11 +20,7 @@ export function ProductsMenu({ onNavigate }: MenuProps) {
         <ul className={styles.objectiveList}>
           {objectives.map((tag) => (
             <li key={tag.value}>
-              <Link
-                to={`/products?tag=${encodeURIComponent(tag.value)}#tagContent`}
-                className={styles.menuLink}
-                onClick={onNavigate}
-              >
+              <Link to={objectiveHref(tag.value)} className={styles.menuLink} onClick={onNavigate}>
                 {tag.label}
               </Link>
             </li>
@@ -62,10 +57,12 @@ export function ProductsMenu({ onNavigate }: MenuProps) {
 /** Shown beside the event types: the first case studies featured on the Products page, with
     the same images. */
 const NAV_FEATURED_COUNT = 2;
-const featuredStudies = featuredStudy.studies.slice(0, NAV_FEATURED_COUNT).flatMap(({ id, image }) => {
-  const study = caseStudiesData.find((s) => s.id === id);
-  return study ? [{ id, image, name: study.name.trim(), tagline: study.tagline.trim() }] : [];
-});
+const featuredStudies = featuredStudy.studies
+  .slice(0, NAV_FEATURED_COUNT)
+  .flatMap(({ id, image }) => {
+    const study = caseStudiesData.find((s) => s.id === id);
+    return study ? [{ id, image, name: study.name.trim(), tagline: study.tagline.trim() }] : [];
+  });
 
 /** Case Studies dropdown: the studies by event type (as in the footer), plus featured studies. */
 export function CaseStudiesMenu({ onNavigate }: MenuProps) {
@@ -93,7 +90,11 @@ export function CaseStudiesMenu({ onNavigate }: MenuProps) {
         <ul className={styles.studyGrid}>
           {featuredStudies.map((study) => (
             <li key={study.id}>
-              <Link to={`/case-study/${study.id}`} className={styles.studyCard} onClick={onNavigate}>
+              <Link
+                to={`/case-study/${study.id}`}
+                className={styles.studyCard}
+                onClick={onNavigate}
+              >
                 <span className={styles.studyImageWrap}>
                   <CloudinaryImage
                     src={study.image}

@@ -8,9 +8,10 @@ import {
   type ReactNode,
 } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FiChevronDown, FiMenu, FiX } from 'react-icons/fi';
+import { FiArrowRight, FiChevronDown, FiMenu, FiX } from 'react-icons/fi';
 import styles from './Navbar.module.css';
 import { CaseStudiesMenu, ProductsMenu } from './NavMenus';
+import { MOBILE_SUBMENUS } from './navMenuLinks';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import logo from '@/assets/images/logo.svg';
@@ -21,7 +22,8 @@ import { useLikedProducts } from '@/context/LikedProductsContext';
 
 type MenuId = 'products' | 'caseStudies';
 
-/** `menu` gives the item a desktop dropdown; mobile always shows plain links. */
+/** `menu` gives the item a desktop dropdown, and an expandable section in the mobile menu
+    (where the row only expands; its page is the section's last link, as on notion.com). */
 const NAV_LINKS: readonly { to: string; label: string; menu?: MenuId }[] = [
   { to: '/who-we-are', label: 'Who We Are' },
   { to: '/products', label: 'Products', menu: 'products' },
@@ -143,6 +145,8 @@ const HEART_PULSE_MS = 360;
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  // Which section of the mobile menu is expanded; one at a time, reset when it closes.
+  const [mobileSection, setMobileSection] = useState<MenuId | null>(null);
   const [isSlideInOpen, setIsSlideInOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [likeMounted, setLikeMounted] = useState(false);
@@ -201,10 +205,13 @@ const Navbar = () => {
   // The navbar is the only overlay that compensates for the scrollbar width.
   useScrollLock(menuOpen, { compensateScrollbar: true });
 
-  useEscapeKey(() => setMenuOpen(false), menuOpen);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setMobileSection(null);
+  };
+  const toggleMenu = () => (menuOpen ? closeMenu() : setMenuOpen(true));
 
-  const toggleMenu = () => setMenuOpen((open) => !open);
-  const closeMenu = () => setMenuOpen(false);
+  useEscapeKey(closeMenu, menuOpen);
 
   const likeMotionClass =
     likeMotion === 'enter'
@@ -313,13 +320,57 @@ const Navbar = () => {
 
             <div className={`${styles.mobileMenu} ${menuOpen ? styles.open : ''}`}>
               <ul>
-                {NAV_LINKS.map(({ to, label }) => (
-                  <li key={to}>
-                    <Link to={to} onClick={closeMenu}>
-                      {label}
-                    </Link>
-                  </li>
-                ))}
+                {NAV_LINKS.map(({ to, label, menu }) => {
+                  if (!menu) {
+                    return (
+                      <li key={to}>
+                        <Link to={to} onClick={closeMenu}>
+                          {label}
+                        </Link>
+                      </li>
+                    );
+                  }
+                  const isOpen = mobileSection === menu;
+                  const sectionId = `mobile-menu-${menu}`;
+                  return (
+                    <li key={to} className={styles.mobileItem}>
+                      {/* The whole row is one tap target that expands the section; a split
+                          label/chevron is too easy to mis-tap on a phone. */}
+                      <button
+                        type="button"
+                        className={styles.mobileToggle}
+                        aria-expanded={isOpen}
+                        aria-controls={sectionId}
+                        onClick={() => setMobileSection(isOpen ? null : menu)}
+                      >
+                        {label}
+                        <FiChevronDown className={styles.menuChevron} aria-hidden="true" />
+                      </button>
+                      <div
+                        id={sectionId}
+                        className={`${styles.mobileSub}${isOpen ? ` ${styles.mobileSubOpen}` : ''}`}
+                      >
+                        <div className={styles.mobileSubInner}>
+                          <ul className={styles.mobileSubList}>
+                            {MOBILE_SUBMENUS[menu].map((link) => (
+                              <li key={link.to}>
+                                <Link to={link.to} onClick={closeMenu}>
+                                  {link.label}
+                                </Link>
+                              </li>
+                            ))}
+                            <li>
+                              <Link to={to} className={styles.mobileAllLink} onClick={closeMenu}>
+                                All {label.toLowerCase()}
+                                <FiArrowRight aria-hidden="true" />
+                              </Link>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
 
               <CtaButton to="/get-started" className={styles.mobileCtaButton} onClick={closeMenu}>

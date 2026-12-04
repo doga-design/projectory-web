@@ -208,7 +208,11 @@ const Footer = () => {
             Copyright &copy; 2026 <strong>Projectory.live inc.</strong> All rights reserved.
           </p>
           <div className={styles.legalLinks}>
-            <a href="/assets/terms-conditions-Dw-Y0UD9.pdf" target="_blank" rel="noopener noreferrer">
+            <a
+              href="/assets/terms-conditions-Dw-Y0UD9.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Terms and conditions
             </a>
             <span className={styles.legalDivider}>|</span>
