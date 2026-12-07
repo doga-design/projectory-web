@@ -28,7 +28,14 @@
     position: sticky;
     /* The navbar floats 18px from the top and is 72px tall: the same 18px again below it. */
     top: calc(18px + 72px + 18px);
-    width: min(var(--screen-h) * 0.9, 48cqw);
+    width: min(var(--screen-h) * 0.9, var(--card-share, 48cqw));
+  }
+}
+
+/* Laptops: the card gives the wall a little more of the box. */
+@media (min-width: 1025px) and (max-width: 1600px) {
+  .featured {
+    --card-share: 44cqw;
   }
 }
 
