@@ -1,7 +1,6 @@
 import { useRef, useEffect, useState } from 'react';
-import ReactDOM from 'react-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { FiPlay, FiX } from 'react-icons/fi';
+import { FiPlay } from 'react-icons/fi';
 import styles from './Home.module.css';
 import '@/styles/global.css';
 
@@ -11,12 +10,11 @@ import LogoGrid from '@/components/sections/LogoGrid/LogoGrid';
 import ProductShowcase from '@/components/sections/ProductShowcase/ProductShowcase';
 import ShapeCta from '@/components/sections/ShapeCta/ShapeCta';
 import TestimonialFeature from '@/components/sections/TestimonialFeature/TestimonialFeature';
+import VideoLightbox from '@/components/VideoLightbox/VideoLightbox';
 import CustomCursor from './components/CustomCursor/CustomCursor';
 
 import { productsByName } from '@/data/products';
 import { brands, testimonial, whatWeDo, yawnProof } from './homeData';
-import { useEscapeKey } from '@/hooks/useEscapeKey';
-import { useScrollLock } from '@/hooks/useScrollLock';
 import icon1 from '@/assets/images/shapes/pMonograms/Projectory_GradientSymbol_Apricot_15.svg';
 import icon2 from '@/assets/images/shapes/abstract/Projectory_AbstractSymbol_3.svg';
 import icon3 from '@/assets/images/shapes/abstract/Projectory_AbstractSymbol_5.svg';
@@ -34,7 +32,6 @@ const Home = () => {
   const videoSlidesRef = useRef<HTMLDivElement>(null);
   const middleVideoRef = useRef<HTMLVideoElement>(null);
   const middleVideoSlideRef = useRef<HTMLDivElement>(null);
-  const lightboxRef = useRef<HTMLDivElement>(null);
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? isMobileWidth() : false
   );
@@ -60,22 +57,6 @@ const Home = () => {
     observer.observe(hero);
     return () => observer.disconnect();
   }, []);
-
-  useEscapeKey(() => setIsLightboxOpen(false), isLightboxOpen);
-
-  useScrollLock(isLightboxOpen);
-
-  // The lightbox is portalled outside #root, so this leaves only it reachable by keyboard. Focus
-  // goes to the dialog, not the close button, which would open with a focus ring around it.
-  useEffect(() => {
-    const root = document.getElementById('root');
-    if (!isLightboxOpen || !root) return;
-    root.inert = true;
-    lightboxRef.current?.focus();
-    return () => {
-      root.inert = false;
-    };
-  }, [isLightboxOpen]);
 
   // On phones the WhatsApp bubble would cover Explore Products, so it waits until the hero has gone.
   useEffect(() => {
@@ -261,39 +242,13 @@ const Home = () => {
 
       <ShapeCta {...yawnProof} />
 
-      {isLightboxOpen &&
-        ReactDOM.createPortal(
-          <div
-            ref={lightboxRef}
-            className={styles.lightboxBackdrop}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Projectory reel"
-            tabIndex={-1}
-            onClick={() => setIsLightboxOpen(false)}
-          >
-            <button
-              className={styles.lightboxCloseButton}
-              aria-label="Close video"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsLightboxOpen(false);
-              }}
-            >
-              <FiX />
-            </button>
-            <div className={styles.lightboxContent} onClick={(e) => e.stopPropagation()}>
-              <video
-                className={styles.lightboxVideo}
-                src="https://res.cloudinary.com/dazzkestf/video/upload/q_auto/v1769443947/Projectory_LandingVideo_t4wkon.mp4"
-                autoPlay
-                controls
-                playsInline
-              />
-            </div>
-          </div>,
-          document.body
-        )}
+      {isLightboxOpen && (
+        <VideoLightbox
+          src="https://res.cloudinary.com/dazzkestf/video/upload/q_auto/v1769443947/Projectory_LandingVideo_t4wkon.mp4"
+          label="Projectory reel"
+          onClose={() => setIsLightboxOpen(false)}
+        />
+      )}
     </>
   );
 };
