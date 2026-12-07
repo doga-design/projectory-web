@@ -31,3 +31,16 @@ export function getCloudinaryFallbackUrls(original: string): string[] {
 
   return Array.from(candidates).filter(Boolean);
 }
+
+/** A still from a Cloudinary video, `at` seconds in, as an image for a poster or thumbnail. */
+export function cloudinaryVideoPoster(video: string, at = 3, width = 900): string {
+  return optimizeCloudinaryUrl(video, `so_${at},w_${width},f_auto,q_auto`).replace(
+    /\.(mp4|mov|webm)$/i,
+    '.jpg'
+  );
+}
+
+/** A short, silent, small cut of a Cloudinary video, for previews that play on hover. */
+export function cloudinaryVideoPreview(video: string, at = 3, seconds = 6): string {
+  return optimizeCloudinaryUrl(video, `so_${at},du_${seconds},w_640,ac_none,q_auto`);
+}

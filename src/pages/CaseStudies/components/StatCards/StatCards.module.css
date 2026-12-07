@@ -1,0 +1,142 @@
+/* The cards sit in the middle of the section and the shapes around them are placed in card
+   widths from that middle, so the whole cluster keeps its shape at any card size. A card is a
+   fifth of the screen, as in the design, up to 310px (growing on wide screens). */
+.section {
+  --card: min(calc(310px + 70 * var(--scale-ramp)), 21vw);
+  --lh-shape-opacity: 1;
+  /* The shapes share the cards' stacking, so the P can sit in front of the right card. */
+  --lh-shapes-z: auto;
+  --lh-lower-z: 2;
+
+  --lh-upper-top: calc(50% - 0.64 * var(--card));
+  --lh-upper-left: calc(50% - 0.98 * var(--card));
+  --lh-upper-w: calc(0.56 * var(--card));
+  --lh-midLeft-top: calc(50% + 0.17 * var(--card));
+  --lh-midLeft-left: calc(50% - 1.69 * var(--card));
+  --lh-midLeft-w: calc(0.65 * var(--card));
+  --lh-midRight-top: calc(50% - 0.7 * var(--card));
+  --lh-midRight-right: calc(50% - 0.78 * var(--card));
+  --lh-midRight-w: calc(0.39 * var(--card));
+  --lh-lower-bottom: calc(50% - 1.05 * var(--card));
+  --lh-lower-left: calc(50% + 0.87 * var(--card));
+  --lh-lower-w: calc(0.68 * var(--card));
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: calc(2.3 * var(--card));
+}
+
+.cards {
+  position: relative;
+  z-index: 1;
+  width: var(--card);
+  height: var(--card);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* --p runs 0 to 1 as the card comes in: from stacked under the middle card and lower down, to its
+   place in the fan. --fan-x and --fan-y are shares of the card's own size. */
+.card {
+  --p: 1;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* The card's padding and type are shares of its size, so a smaller card is the same card. */
+  padding: max(var(--space-3), 0.097 * var(--card));
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  translate: calc(var(--fan-x) * var(--p)) calc(var(--fan-y) + (1 - var(--p)) * 40%);
+  rotate: calc(var(--fan-r) * var(--p));
+  opacity: clamp(0, var(--p) * 2.5, 1);
+  will-change: translate, rotate;
+}
+
+.card:nth-child(1) {
+  --fan-x: -88%;
+  --fan-y: 26%;
+  --fan-r: -20deg;
+}
+
+/* Each card lies on the one to its left, as in the order they deal out. */
+.card:nth-child(2) {
+  --fan-x: 0%;
+  --fan-y: 0%;
+  --fan-r: 2deg;
+}
+
+.card:nth-child(3) {
+  --fan-x: 87%;
+  --fan-y: 30%;
+  --fan-r: 22deg;
+}
+
+.label,
+.value {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: max(var(--font-size-xs), 0.077 * var(--card));
+  line-height: var(--leading-normal);
+  white-space: pre-line;
+}
+
+.value {
+  font-family: var(--font-medium);
+  font-size: calc(0.26 * var(--card));
+  font-weight: 500;
+  line-height: var(--leading-none);
+  /* Every digit the same width, so the number doesn't shuffle sideways as it counts. */
+  font-variant-numeric: tabular-nums;
+}
+
+/* Global `*` sets the Regular font on every element, so the count opts back in. */
+.value * {
+  font-family: inherit;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Phones: smaller cards, overlapping more, like a hand of cards, with enough of each still showing
+   for its label and number. Below 769px FloatingShapes places the upper shape by its bottom and the
+   lower one by its right, so those are given here. */
+@media (max-width: 768px) {
+  .section {
+    --card: min(200px, 34vw);
+    --lh-upper-bottom: calc(50% + 0.14 * var(--card));
+    --lh-lower-right: calc(50% - 1.55 * var(--card));
+    min-height: calc(2.6 * var(--card));
+  }
+
+  .card:nth-child(1) {
+    --fan-x: -78%;
+  }
+
+  .card:nth-child(3) {
+    --fan-x: 77%;
+  }
+
+  /* The desktop line breaks are too wide here, so the label wraps on its own. */
+  .label {
+    white-space: normal;
+  }
+}

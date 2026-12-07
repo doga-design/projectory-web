@@ -4,7 +4,8 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  z-index: 0;
+  /* A section can set auto, so a shape can be raised above its content with --lh-<slot>-z. */
+  z-index: var(--lh-shapes-z, 0);
   pointer-events: none;
 }
 
@@ -25,6 +26,7 @@
 }
 
 .shapeMidRight {
+  z-index: var(--lh-midRight-z, auto);
   top: var(--lh-midRight-top, clamp(80px, 10vw, 140px));
   right: var(--lh-midRight-right, -20px);
   width: var(--lh-midRight-w, clamp(160px, 15vw, 300px));
@@ -32,6 +34,7 @@
 }
 
 .shapeMidLeft {
+  z-index: var(--lh-midLeft-z, auto);
   top: var(--lh-midLeft-top, 42%);
   left: var(--lh-midLeft-left, clamp(-120px, -8vw, -60px));
   width: var(--lh-midLeft-w, clamp(80px, 18vw, 340px));
@@ -39,6 +42,7 @@
 }
 
 .shapeUpper {
+  z-index: var(--lh-upper-z, auto);
   top: var(--lh-upper-top, clamp(-20px, -1.2vw, 40px));
   left: var(--lh-upper-left, calc(50% - clamp(180px, 24vw, 340px)));
   width: var(--lh-upper-w, clamp(140px, 9vw, 180px));
@@ -46,6 +50,7 @@
 }
 
 .shapeLower {
+  z-index: var(--lh-lower-z, auto);
   top: auto;
   bottom: var(--lh-lower-bottom, clamp(80px, 12vh, 160px));
   left: var(--lh-lower-left, calc(50% + clamp(120px, 15vw, 220px)));

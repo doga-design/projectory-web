@@ -28,6 +28,12 @@
   --badge-rotate: 21deg;
 }
 
+/* The apricot P at the same turn as on the Products page's coral card. */
+.coral {
+  --banner-bg: var(--brand-coral);
+  --badge-rotate: 12deg;
+}
+
 /* --cta-badge-right lets a page keep the badge near the copy on wide screens. */
 .lime .badge {
   right: var(--cta-badge-right, 15%);
