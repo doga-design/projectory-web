@@ -271,6 +271,11 @@
   .carousel {
     --slide: calc(100cqw - 2 * var(--gutter));
     --gap: var(--space-4);
+    gap: var(--space-6);
+  }
+
+  .carousel > :last-child {
+    margin-top: var(--space-4);
   }
 
   .card {
