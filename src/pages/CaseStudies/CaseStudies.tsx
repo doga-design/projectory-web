@@ -7,6 +7,7 @@ import { scrollToId } from '@/lib/scrollToId';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { pageMeta } from '@/config/seo';
 import StatCards from './components/StatCards/StatCards';
+import FeaturedStories from './components/FeaturedStories/FeaturedStories';
 import { ctaBanner, featuredStories, stats } from './caseStudiesPageData';
 import styles from './CaseStudies.module.css';
 
@@ -33,6 +34,7 @@ const CaseStudies = () => {
       <div className={styles.scaled}>
         <div className={styles.sections}>
           <StatCards stats={stats} />
+          <FeaturedStories {...featuredStories} />
         </div>
 
         <CtaBanner variant="coral" {...ctaBanner} />
