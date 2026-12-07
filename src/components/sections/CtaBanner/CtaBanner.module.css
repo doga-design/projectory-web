@@ -39,7 +39,7 @@
 /* A touch smaller than the other banners' badges, and nearer the copy. */
 .coral .badge {
   right: var(--cta-badge-right, 12%);
-  width: clamp(105px, 18vw - 5px, calc(255px + 50 * var(--scale-ramp)));
+  width: clamp(95px, 16vw, calc(230px + 45 * var(--scale-ramp)));
 }
 
 .lime .badge {
