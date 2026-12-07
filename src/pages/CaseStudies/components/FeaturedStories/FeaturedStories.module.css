@@ -250,7 +250,7 @@
   }
 
   .headline {
-    font-size: 26px;
+    font-size: var(--font-size-xl);
   }
 
   .details {
@@ -296,7 +296,10 @@
     row-gap: var(--space-5);
   }
 
+  /* The title runs the copy's full width: a phone column is narrower than the desktop cap. */
   .headline {
+    max-width: none;
     font-size: var(--font-size-xl);
+    text-wrap: pretty;
   }
 }
