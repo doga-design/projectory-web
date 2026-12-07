@@ -1,31 +1,37 @@
-/* The cards sit in the middle of the section and the shapes around them are placed in card
-   widths from that middle, so the whole cluster keeps its shape at any card size. A card is a
-   fifth of the screen, as in the design, up to 310px (growing on wide screens). */
+/* The cards sit at the cluster's middle, --mid below the section's top, and the shapes around them
+   are placed in card widths from that middle, so the whole cluster keeps its shape at any card
+   size. The cluster reaches further below its middle (the fanned cards, the P) than above it, so
+   the middle sits above the section's centre and the section hugs it at both ends. A card is a
+   fifth of the screen, as in the design, up to 310px (growing on wide screens). Its copy is set in
+   type tokens, a step down at each breakpoint, never as a share of the card. */
 .section {
   --card: min(calc(310px + 70 * var(--scale-ramp)), 21vw);
+  --mid: calc(1.05 * var(--card));
   --lh-shape-opacity: 1;
   /* The shapes share the cards' stacking, so the P can sit in front of the right card. */
   --lh-shapes-z: auto;
   --lh-lower-z: 2;
 
-  --lh-upper-top: calc(50% - 0.64 * var(--card));
+  --lh-upper-top: calc(var(--mid) - 0.64 * var(--card));
   --lh-upper-left: calc(50% - 0.98 * var(--card));
   --lh-upper-w: calc(0.56 * var(--card));
-  --lh-midLeft-top: calc(50% + 0.17 * var(--card));
-  --lh-midLeft-left: calc(50% - 1.69 * var(--card));
+  /* The teal lies behind the middle card, showing below it. */
+  --lh-midLeft-top: calc(var(--mid) + 0.2 * var(--card));
+  --lh-midLeft-left: calc(50% - 0.33 * var(--card));
   --lh-midLeft-w: calc(0.65 * var(--card));
-  --lh-midRight-top: calc(50% - 0.7 * var(--card));
+  --lh-midRight-top: calc(var(--mid) - 0.7 * var(--card));
   --lh-midRight-right: calc(50% - 0.78 * var(--card));
   --lh-midRight-w: calc(0.39 * var(--card));
-  --lh-lower-bottom: calc(50% - 1.05 * var(--card));
+  --lh-lower-bottom: calc(100% - var(--mid) - 1.05 * var(--card));
   --lh-lower-left: calc(50% + 0.87 * var(--card));
   --lh-lower-w: calc(0.68 * var(--card));
 
   position: relative;
   display: grid;
-  place-items: center;
+  justify-items: center;
+  align-items: start;
   width: 100%;
-  min-height: calc(2.3 * var(--card));
+  height: calc(2.3 * var(--card));
 }
 
 .cards {
@@ -33,7 +39,7 @@
   z-index: 1;
   width: var(--card);
   height: var(--card);
-  margin: 0;
+  margin: calc(var(--mid) - var(--card) / 2) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -48,8 +54,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  /* The card's padding and type are shares of its size, so a smaller card is the same card. */
-  padding: max(var(--space-3), 0.097 * var(--card));
+  padding: var(--space-6);
   border: var(--border-hairline);
   border-radius: var(--radius-lg);
   background: color-mix(in srgb, var(--color-surface) 72%, transparent);
@@ -98,7 +103,7 @@
 
 .label {
   font-family: var(--font-body);
-  font-size: max(var(--font-size-xs), 0.077 * var(--card));
+  font-size: var(--font-size-xl);
   line-height: var(--leading-normal);
   white-space: pre-line;
 }
@@ -107,7 +112,7 @@
   display: flex;
   align-items: baseline;
   font-family: var(--font-medium);
-  font-size: calc(0.26 * var(--card));
+  font-size: var(--font-size-hero-home);
   font-weight: 500;
   line-height: var(--leading-none);
   /* Every digit the same width, so each reel is too. */
@@ -128,25 +133,56 @@
   white-space: nowrap;
 }
 
+/* Laptops and tablets: the cards shrink with the screen, so their copy steps down a size. */
+@media (max-width: 1440px) {
+  .label {
+    font-size: var(--font-size-lg);
+  }
+
+  .value {
+    font-size: var(--font-size-hero);
+  }
+}
+
+@media (max-width: 1024px) {
+  .card {
+    padding: var(--space-5);
+  }
+
+  .label {
+    font-size: var(--font-size-sm);
+  }
+
+  .value {
+    font-size: var(--font-size-display);
+  }
+}
+
 /* Phones: smaller cards, overlapping more, like a hand of cards, with enough of each still showing
    for its label and number. Below 769px FloatingShapes places the upper shape by its bottom and the
    lower one by its right, so those are given here. */
 @media (max-width: 768px) {
   .section {
     --card: min(200px, 34vw);
-    --lh-upper-bottom: calc(50% + 0.14 * var(--card));
+    --mid: calc(1.15 * var(--card));
+    --lh-upper-bottom: calc(100% - var(--mid) + 0.14 * var(--card));
     --lh-lower-right: calc(50% - 1.55 * var(--card));
-    min-height: calc(2.6 * var(--card));
+    height: calc(2.5 * var(--card));
+  }
+
+  .card {
+    padding: var(--space-3);
   }
 
   .card:nth-child(1) {
     --fan-x: -78%;
   }
 
-  /* The middle card leads: a little bigger, and raised above the other two. */
+  /* The middle card leads: a little bigger (its box, not a scale, so its copy stays the same size
+     as the other two cards'), and raised above them. */
   .card:nth-child(2) {
     --fan-y: -12%;
-    scale: 1.1;
+    inset: -5%;
   }
 
   .card:nth-child(3) {
@@ -155,6 +191,11 @@
 
   /* The desktop line breaks are too wide here, so the label wraps on its own. */
   .label {
+    font-size: var(--font-size-s);
     white-space: normal;
+  }
+
+  .value {
+    font-size: var(--font-size-statement);
   }
 }
