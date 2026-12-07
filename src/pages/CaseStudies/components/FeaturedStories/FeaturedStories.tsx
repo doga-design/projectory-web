@@ -33,6 +33,7 @@ const placeOf = (index: number, selected: number, count: number) => {
 const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps) => {
   const navigate = useNavigate();
   const sectionRef = useRef<HTMLElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLUListElement>(null);
   const inView = useInView(sectionRef, { amount: 0.3 });
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' });
@@ -49,8 +50,9 @@ const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps)
   });
   const count = studies.length;
 
-  // The slides give up height on shorter screens, so the whole section fits below the navbar.
-  useStageHeight(sectionRef, stageRef);
+  // The slides give up height on shorter screens, so slides, copy and dots fit below the navbar
+  // together. The header above isn't counted: it scrolls by first.
+  useStageHeight(carouselRef, stageRef);
 
   useEffect(() => {
     if (!emblaApi) return;
@@ -81,6 +83,7 @@ const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps)
       <SectionHeader eyebrow={eyebrow} title={title} accent="lime" />
 
       <div
+        ref={carouselRef}
         className={styles.carousel}
         onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
         onPointerLeave={(e) => e.pointerType === 'mouse' && setHovered(false)}
