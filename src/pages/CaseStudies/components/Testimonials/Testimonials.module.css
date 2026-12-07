@@ -41,73 +41,9 @@
 
 /* ── The wall ─── */
 
-/* Fades in at an edge only while there's more past it. Registered, so the fade can ease in. */
-@property --fade-above {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-
-@property --fade-below {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-
+/* As tall as the box: the drifting columns fill it (see DriftColumns). */
 .wall {
-  --fade-above: 0px;
-  --fade-below: 0px;
   align-self: stretch;
-  min-height: 0;
-  overflow-y: auto;
-  /* At either end the scroll carries on to the page. */
-  overscroll-behavior-y: auto;
-  scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    #000 var(--fade-above),
-    #000 calc(100% - var(--fade-below)),
-    transparent
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    #000 var(--fade-above),
-    #000 calc(100% - var(--fade-below)),
-    transparent
-  );
-  transition:
-    --fade-above var(--transition-base),
-    --fade-below var(--transition-base);
-}
-
-.wall::-webkit-scrollbar {
-  display: none;
-}
-
-.wall[data-more-above] {
-  --fade-above: var(--block-4);
-}
-
-.wall[data-more-below] {
-  --fade-below: calc(160px + 40 * var(--scale-ramp));
-}
-
-.columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: start;
-  column-gap: var(--space-4);
-}
-
-.column {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 /* ── Smaller screens: the featured card, then the drifting row ─── */
@@ -129,6 +65,7 @@
 }
 
 .drift li > figure {
+  justify-content: space-between;
   aspect-ratio: 19 / 20;
 }
 
@@ -138,7 +75,7 @@
 
 @container (max-width: 600px) {
   .drift blockquote {
-    font-size: 16px;
+    font-size: var(--font-size-sm);
     line-height: var(--leading-relaxed);
   }
 }

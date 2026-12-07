@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import DriftRow from '@/components/DriftRow/DriftRow';
 import VideoLightbox from '@/components/VideoLightbox/VideoLightbox';
 import { cloudinaryVideoPoster, optimizeCloudinaryUrl } from '@/utils/cloudinaryHelpers';
 import SectionHeader from '../SectionHeader/SectionHeader';
+import DriftColumns from './DriftColumns';
 import { QuoteCard, VideoCard } from './TestimonialCard';
 import type { Testimonial, TestimonialQuote } from '../../caseStudiesPageData';
 import styles from './Testimonials.module.css';
@@ -27,35 +28,12 @@ interface TestimonialsProps {
 }
 
 /**
- * The featured testimonial, large, beside a wall of the rest. On wide screens the wall is its own
- * scroll area, fading at an edge while there's more past it and handing the scroll back to the
- * page at either end. The wall is a screen tall, taller than the card, which stays put beside it
- * as the page scrolls past.
+ * The featured testimonial, large, beside a wall of the rest that drifts upwards without end. The
+ * wall is a screen tall, taller than the card, which stays put beside it as the page scrolls past.
  * Smaller screens get a drifting row instead.
  */
 const Testimonials = ({ eyebrow, title, featured, cards }: TestimonialsProps) => {
-  const wallRef = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState<Testimonial | null>(null);
-  const [edges, setEdges] = useState({ above: false, below: false });
-
-  // Which edges have more past them, so only those fade.
-  useEffect(() => {
-    const wall = wallRef.current;
-    if (!wall) return;
-    const update = () =>
-      setEdges({
-        above: wall.scrollTop > 1,
-        below: wall.scrollTop + wall.clientHeight < wall.scrollHeight - 1,
-      });
-    update();
-    wall.addEventListener('scroll', update, { passive: true });
-    const observer = new ResizeObserver(update);
-    observer.observe(wall);
-    return () => {
-      wall.removeEventListener('scroll', update);
-      observer.disconnect();
-    };
-  }, []);
 
   const renderCard = (card: Card, index: number) => {
     const accent = ACCENTS[index % ACCENTS.length];
@@ -82,26 +60,17 @@ const Testimonials = ({ eyebrow, title, featured, cards }: TestimonialsProps) =>
             testimonial={featured}
             accent="var(--brand-coral)"
             featured
+            paused={playing !== null}
             onPlay={() => setPlaying(featured)}
           />
         </div>
 
-        <div
-          ref={wallRef}
+        <DriftColumns
+          columns={columns}
+          getKey={({ card }) => keyOf(card)}
+          renderItem={({ card, index }) => renderCard(card, index)}
           className={styles.wall}
-          data-more-above={edges.above || undefined}
-          data-more-below={edges.below || undefined}
-        >
-          <div className={styles.columns}>
-            {columns.map((column, i) => (
-              <ul key={i} className={styles.column}>
-                {column.map(({ card, index }) => (
-                  <li key={keyOf(card)}>{renderCard(card, index)}</li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
+        />
       </div>
 
       <div className={styles.row}>

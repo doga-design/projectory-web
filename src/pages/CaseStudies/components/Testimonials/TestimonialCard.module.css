@@ -1,7 +1,7 @@
 /* Testimonial cards
  * ═════════════════
- * Near-square video cards, as in the design, and quote cards a little taller. Hover effects are
- * for real pointers only; on touch a tap just plays the video. */
+ * Near-square video cards, as in the design, and quote cards as tall as their quote. Hover effects
+ * are for real pointers only; on touch a tap just plays the video. */
 
 .card {
   position: relative;
@@ -28,8 +28,8 @@
   cursor: pointer;
 }
 
-/* Image and preview zoom as one: the preview mounts on first hover, so scaling it separately would
-   make it start at full zoom while the image is still easing there. */
+/* Image and preview zoom as one: a small card's preview mounts on first hover, so scaling it
+   separately would make it start at full zoom while the image is still easing there. */
 .mediaFrame {
   position: absolute;
   inset: 0;
@@ -67,6 +67,12 @@
   }
 }
 
+/* The featured card plays on its own, so its preview always shows (the image stays under it until
+   the video has a frame, and on its own if motion is reduced). */
+.featured .preview {
+  opacity: 1;
+}
+
 /* Spills past the frame by at least 10px per side: the smallest card is about 260px. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .video:hover .mediaFrame {
@@ -90,7 +96,7 @@
 .caption {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1);
   font-size: var(--font-size-sm);
   line-height: var(--leading-snug);
 }
@@ -109,7 +115,7 @@
 .quote {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: calc(18px + 4 * var(--scale-ramp));
+  font-size: var(--font-size-md);
   line-height: var(--leading-loose);
   color: var(--color-text);
 }
@@ -124,7 +130,7 @@
 
 .featured .quote {
   max-width: 22em;
-  font-size: calc(22px + 4 * var(--scale-ramp));
+  font-size: var(--font-size-lead);
 }
 
 .featured .caption {
@@ -151,11 +157,10 @@
 
 /* ── Quote card ─── */
 
-/* Taller than a video card, with the quote at the top and who said it at the foot. */
+/* As tall as its quote, with who said it just below. */
 .quoteCard {
-  justify-content: space-between;
-  gap: var(--block-2);
-  aspect-ratio: 19 / 26;
+  justify-content: flex-start;
+  gap: var(--space-6);
 }
 
 /* Phones: smaller copy on the featured card, so it covers only the foot of the video, over a
