@@ -47,9 +47,12 @@
   border-radius: var(--radius-pill);
   background: var(--color-text);
   animation: fill var(--duration) linear forwards;
+  transition: background var(--transition-base);
 }
 
+/* Held while the story is hovered or focused, and dimmed to show it. */
 .paused .fill {
+  background: var(--color-text-dim);
   animation-play-state: paused;
 }
 

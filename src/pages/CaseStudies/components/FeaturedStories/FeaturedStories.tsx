@@ -7,6 +7,7 @@ import Button from '@/components/Button/Button';
 import CloudinaryImage from '@/components/CloudinaryImage/CloudinaryImage';
 import SectionHeader from '../SectionHeader/SectionHeader';
 import ProgressDots from './ProgressDots';
+import { useStageHeight } from './useStageHeight';
 import styles from './FeaturedStories.module.css';
 
 /** How long each story stays up before the next one slides in. The active dot's fill keeps the
@@ -32,6 +33,7 @@ const placeOf = (index: number, selected: number, count: number) => {
 const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps) => {
   const navigate = useNavigate();
   const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLUListElement>(null);
   const inView = useInView(sectionRef, { amount: 0.3 });
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' });
   const [selected, setSelected] = useState(0);
@@ -46,6 +48,9 @@ const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps)
     return study ? [{ ...study, href: `/case-study/${study.id}` }] : [];
   });
   const count = studies.length;
+
+  // The slides give up height on shorter screens, so the whole section fits below the navbar.
+  useStageHeight(sectionRef, stageRef);
 
   useEffect(() => {
     if (!emblaApi) return;
@@ -81,7 +86,7 @@ const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps)
         onPointerLeave={(e) => e.pointerType === 'mouse' && setHovered(false)}
       >
         <div className={styles.viewport} ref={emblaRef}>
-          <ul className={styles.track}>
+          <ul ref={stageRef} className={styles.track}>
             {studies.map((study, index) => (
               // Embla measures the slide itself, so the shrinking happens on the card inside it.
               <li
