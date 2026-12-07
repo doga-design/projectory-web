@@ -28,7 +28,20 @@
   --badge-rotate: 21deg;
 }
 
+/* The apricot P, tilted back, lifted off the coral by a soft shadow. */
+.coral {
+  --banner-bg: var(--brand-coral);
+  --badge-rotate: -12deg;
+  --badge-shadow: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.16));
+}
+
 /* --cta-badge-right lets a page keep the badge near the copy on wide screens. */
+/* A touch smaller than the other banners' badges, and nearer the copy. */
+.coral .badge {
+  right: var(--cta-badge-right, 12%);
+  width: clamp(95px, 16vw, calc(230px + 45 * var(--scale-ramp)));
+}
+
 .lime .badge {
   right: var(--cta-badge-right, 15%);
   bottom: -104px;
@@ -44,6 +57,8 @@
   pointer-events: none;
   z-index: 2;
   rotate: var(--badge-rotate);
+  /* Follows the shape's outline, as a box-shadow can't. */
+  filter: var(--badge-shadow, none);
   animation: bob 4.2s ease-in-out 0.6s infinite alternate;
 }
 

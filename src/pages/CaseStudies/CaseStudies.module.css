@@ -1,13 +1,11 @@
-.container {
-  color: white;
+.page {
   width: 100%;
-  box-sizing: border-box;
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: clip;
 }
 
-/*
- * Case Studies only
- */
-
+/* Hero shapes, placed for this page's copy. */
 .hero {
   --lh-shape-opacity: 1;
   --lh-midLeft-left: clamp(-50px, -4vw, -30px);
@@ -39,6 +37,32 @@
   }
 }
 
+/* Grows on wide screens: see src/styles/wideScale.module.css. --gutter is the page's side margin,
+   which each section keeps its content column inside. */
+.scaled {
+  composes: page from '../../styles/wideScale.module.css';
+  --gutter: 50px;
+}
+
+/* Full width, so a section can run its shapes or slides to the screen edges. */
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: calc(190px + 48 * var(--scale-ramp));
+  padding-bottom: calc(190px + 48 * var(--scale-ramp));
+}
+
+@media (max-width: 768px) {
+  .scaled {
+    --gutter: 30px;
+  }
+
+  .sections {
+    gap: 130px;
+    padding-bottom: 130px;
+  }
+}
+
 .faqAccordion {
   display: flex;
   justify-content: center;
@@ -50,182 +74,4 @@
 .faqAccordionInner {
   width: 100%;
   max-width: 1070px;
-}
-
-.scrollContainer {
-  position: relative;
-}
-
-.stickySection {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-}
-
-.progressContainer {
-  position: absolute;
-  top: 50%;
-  right: 50px;
-  width: 4px;
-  height: 150px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 10px;
-  overflow: hidden;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-.progressBar {
-  width: 100%;
-  height: 0%;
-  background: white;
-  transform-origin: top;
-}
-
-.caseStudyContent {
-  position: relative;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.imageWrapper {
-  position: relative;
-  width: 100%;
-  height: 600px;
-  overflow: hidden;
-  background: var(--black);
-}
-
-.image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.overlay {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  padding: 40px;
-  width: 100%;
-  box-sizing: border-box;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.4) 40%,
-    rgba(0, 0, 0, 0.7) 100%
-  );
-}
-
-.overlay h2 {
-  font-size: 3rem;
-  font-weight: 600;
-  color: var(--white);
-  margin: 0 0 8px 0;
-  width: 70%;
-}
-
-.overlay p {
-  font-size: 1.4rem;
-  color: var(--silver);
-  margin: 0 0 20px 0;
-}
-
-.caseStudyButton {
-  display: inline-block;
-  padding: 14px 24px;
-  background-color: var(--white);
-  color: var(--true-black);
-  text-decoration: none;
-  border-radius: 100px;
-  transition: 0.3s ease;
-  border: 1px solid white;
-}
-
-.caseStudyButton:hover {
-  background-color: var(--black);
-  color: var(--white);
-  border: 1px solid white;
-}
-
-@media (max-width: 768px) {
-  .progressBar {
-    display: none;
-  }
-
-  .scrollContainer {
-    margin-top: 0;
-    padding: 0 30px;
-  }
-
-  .faqAccordion {
-    padding-top: 60px;
-    padding-bottom: 80px;
-  }
-
-  .caseStudyContent {
-    height: 80dvh;
-  }
-
-  .imageWrapper {
-    height: 100%;
-    border-radius: 24px;
-  }
-
-  .overlay {
-    padding: 20px;
-    background: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0) 0%,
-      rgba(0, 0, 0, 0.6) 50%,
-      rgba(0, 0, 0, 0.9) 100%
-    );
-  }
-
-  .overlay h2 {
-    font-size: 1.5rem;
-    width: 100%;
-  }
-
-  .overlay p {
-    font-size: 1.2rem;
-  }
-
-  .caseStudyButton {
-    padding: 12px 20px;
-    border-radius: 20px;
-  }
-
-  .custom-extra-content {
-    border: 1px solid red;
-  }
-}
-
-@media screen and (min-width: 2000px) {
-  .caseStudyContent {
-    max-width: 1600px;
-    height: 70vh;
-  }
-
-  .imageWrapper {
-    height: 100%;
-  }
-
-  .overlay {
-    padding: 40px;
-    background: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0) 0%,
-      rgba(0, 0, 0, 0.4) 40%,
-      rgba(0, 0, 0, 0.7) 100%
-    );
-  }
 }

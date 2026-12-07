@@ -71,3 +71,26 @@
     font-size: var(--font-size-md);
   }
 }
+
+/* ── The product row ─── */
+
+/* Three cards fill the page column. */
+.drift {
+  --cards: 3;
+}
+
+/* Tablets: half a card peeks past the column, so cards stay near their desktop size. */
+@container (max-width: 1024px) {
+  .drift {
+    --cards: 2.5;
+  }
+}
+
+/* One card in the middle, with its neighbours peeking in on both sides. */
+@container (max-width: 768px) {
+  .drift {
+    --cards: 1;
+    --gap: var(--space-3);
+    --column: min(78cqw, 420px);
+  }
+}

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { FiArrowRight } from 'react-icons/fi';
 import CloudinaryImage from '@/components/CloudinaryImage/CloudinaryImage';
-import { caseStudiesData } from '@/data/caseStudies';
+import { caseStudiesData, caseStudyEventTypes } from '@/data/caseStudies';
 import { ctaPair, featuredStudy } from '@/pages/Products/productsData';
 import { objectiveHref, objectives } from './navMenuLinks';
 import styles from './NavMenus.module.css';

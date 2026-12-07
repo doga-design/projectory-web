@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   motion,
   useAnimationFrame,
@@ -6,9 +6,7 @@ import {
   useMotionValue,
   useReducedMotion,
 } from 'framer-motion';
-import ProductCard from '@/components/ProductCard/ProductCard';
-import type { Product } from '@/types/product';
-import styles from './ProductDrift.module.css';
+import styles from './DriftRow.module.css';
 
 /** Drift speed, in px per second, leftwards. */
 const DRIFT_SPEED = 30;
@@ -26,12 +24,21 @@ const easeStep = (dt: number, seconds: number) => 1 - Math.exp(-dt / seconds);
 
 type Press = { id: number; startX: number; lastX: number; lastTime: number; dragging: boolean };
 
+interface DriftRowProps<T> {
+  items: readonly T[];
+  getKey: (item: T) => string;
+  renderItem: (item: T) => ReactNode;
+  /** Sizes the row through --cards (how many fill the column), --gap and --column; it sits on
+      the row's viewport, inside its size container, so it can change them with @container. */
+  className?: string;
+}
+
 /**
- * An endless row of product cards. It drifts slowly, eases to a stop while a card is hovered,
- * and can be dragged or swiped. The product set is repeated to fill the screen: only the first
- * copy is exposed to keyboards and screen readers, while the rest stay usable with a pointer.
+ * An endless row of cards. It drifts slowly, eases to a stop while a card is hovered, and can be
+ * dragged or swiped. The set is repeated to fill the screen: only the first copy is exposed to
+ * keyboards and screen readers, while the rest stay usable with a pointer.
  */
-const ProductDrift = ({ products }: { products: readonly Product[] }) => {
+const DriftRow = <T,>({ items, getKey, renderItem, className }: DriftRowProps<T>) => {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const firstSetRef = useRef<HTMLUListElement>(null);
@@ -87,7 +94,7 @@ const ProductDrift = ({ products }: { products: readonly Product[] }) => {
     trackRef.current
       ?.querySelectorAll('[aria-hidden="true"] a, [aria-hidden="true"] button')
       .forEach((el) => el.setAttribute('tabindex', '-1'));
-  }, [copies, products]);
+  }, [copies, items]);
 
   useAnimationFrame((_, delta) => {
     const state = motionState.current;
@@ -131,7 +138,7 @@ const ProductDrift = ({ products }: { products: readonly Product[] }) => {
     <div className={styles.drift}>
       <div
         ref={viewportRef}
-        className={styles.viewport}
+        className={`${styles.viewport}${className ? ` ${className}` : ''}`}
         onPointerDown={(e) => {
           if (e.button !== 0) return;
           const state = motionState.current;
@@ -206,9 +213,9 @@ const ProductDrift = ({ products }: { products: readonly Product[] }) => {
               className={styles.set}
               aria-hidden={copy > 0 || undefined}
             >
-              {products.map((product) => (
+              {items.map((item) => (
                 <li
-                  key={product.id}
+                  key={getKey(item)}
                   className={styles.slide}
                   onPointerEnter={(e) => {
                     if (e.pointerType === 'mouse') motionState.current.hovering = true;
@@ -217,7 +224,7 @@ const ProductDrift = ({ products }: { products: readonly Product[] }) => {
                     if (e.pointerType === 'mouse') motionState.current.hovering = false;
                   }}
                 >
-                  <ProductCard product={product} />
+                  {renderItem(item)}
                 </li>
               ))}
             </ul>
@@ -228,4 +235,4 @@ const ProductDrift = ({ products }: { products: readonly Product[] }) => {
   );
 };
 
-export default ProductDrift;
+export default DriftRow;

@@ -1,0 +1,78 @@
+.dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* The button is a comfortable target around a small mark. */
+.dot {
+  display: grid;
+  place-items: center start;
+  width: auto;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.dot::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--alpha-white-20);
+  transition:
+    width var(--transition-base),
+    background var(--transition-base);
+}
+
+@media (hover: hover) {
+  .dot:not(.active):hover::before {
+    background: var(--color-text-muted);
+  }
+}
+
+.active::before {
+  width: 32px;
+}
+
+/* Fills the active bar over --duration; its end is what moves the carousel on. */
+.fill {
+  grid-area: 1 / 1;
+  width: 32px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  animation: fill var(--duration) linear forwards;
+  transition: background var(--transition-base);
+}
+
+/* Held while the story is hovered or focused, and dimmed to show it. */
+.paused .fill {
+  background: var(--color-text-dim);
+  animation-play-state: paused;
+}
+
+/* A reveal rather than a stretch, so the bar's rounded ends never squash. */
+@keyframes fill {
+  from {
+    clip-path: inset(0 100% 0 0 round var(--radius-pill));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round var(--radius-pill));
+  }
+}
+
+/* Reduced motion: the active bar shows full and the carousel waits to be moved. */
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    animation: none;
+  }
+
+  .dot::before {
+    transition: none;
+  }
+}

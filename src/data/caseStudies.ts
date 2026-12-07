@@ -11,6 +11,12 @@ export const caseStudiesData = [
     heroVideo:
       'https://res.cloudinary.com/dazzkestf/video/upload/q_auto/v1749518981/CIBC_2024_Website_IP_V4_hgmsle_orwwsp.mp4',
     tags: null,
+    /** The study's card image on the Case Studies page. */
+    cardImage:
+      'https://res.cloudinary.com/dazzkestf/image/upload/f_auto,q_auto/v1749518972/FM8A5043-Enhanced-NR_qywkjc_vydjdi.webp',
+    /** One line for the Case Studies page's Featured Stories. */
+    summary:
+      'Six interactive experiences woven through a two-day agenda, turning strategy updates into ideation, priority mapping and real-time alignment for 500 leaders.',
     clientLogo: 'https://companieslogo.com/img/orig/CM_BIG.D-c6b915e4.png?t=1720244491',
     sections: [
       { type: 'hero' },
@@ -114,6 +120,12 @@ export const caseStudiesData = [
     heroVideo:
       'https://res.cloudinary.com/dazzkestf/video/upload/q_auto/v1749519218/CEMA_Sizzle_Web_IP_V1_qyrayp_wiganu.mp4',
     tags: null,
+    /** The study's card image on the Case Studies page. */
+    cardImage:
+      'https://res.cloudinary.com/dazzkestf/image/upload/f_auto,q_auto/v1749519212/Screenshot_2025-05-20_at_19.18.46_gfnyht_ssydvf.webp',
+    /** One line for the Case Studies page's Featured Stories. */
+    summary:
+      'Installations woven through a two-day summit, opening and closing the main stage and capturing real-time insight from 600 event professionals.',
     clientLogo: cemaLogo,
     sections: [
       { type: 'hero' },
@@ -211,6 +223,12 @@ export const caseStudiesData = [
     heroVideo:
       'https://res.cloudinary.com/dazzkestf/video/upload/q_auto/v1749519977/Surescripts_Website_Headline_s9wolc_ituzke.mp4',
     tags: null,
+    /** The study's card image on the Case Studies page. */
+    cardImage:
+      'https://res.cloudinary.com/dazzkestf/image/upload/f_auto,q_auto/v1749519968/Flagfinder_udmunk_fil12l.webp',
+    /** One line for the Case Studies page's Featured Stories. */
+    summary:
+      'Six interactions built around a two-day sales kickoff, turning strategy and product updates into shared priorities and action plans for 150 sellers.',
     clientLogo:
       'https://surescripts.com/themes/surescripts/templates/landing-pages/assets/images/logo--white.svg',
     sections: [
@@ -291,6 +309,12 @@ export const caseStudiesData = [
     heroVideo:
       'https://res.cloudinary.com/dazzkestf/video/upload/q_auto/v1749520815/Deloitte_2024_Website_Headline_quazat_otwrgz.mp4',
     tags: null,
+    /** The study's card image on the Case Studies page. */
+    cardImage:
+      'https://res.cloudinary.com/dazzkestf/image/upload/f_auto,q_auto/v1749520803/Deloitte-June19th2024-0125_websize_hgkwds_cbli1w.webp',
+    /** One line for the Case Studies page's Featured Stories. */
+    summary:
+      'A one-day forum for Deloitte and partners like Amazon, Adobe and NVIDIA, balancing content, networking and sponsor time through interactive moments.',
     clientLogo: 'https://www.deloitte.com/content/dam/assets-shared/logos/svg/a-d/deloitte.svg',
     sections: [
       { type: 'hero' },

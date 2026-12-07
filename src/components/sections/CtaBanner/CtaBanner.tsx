@@ -1,5 +1,5 @@
 import Button, { type ButtonVariant } from '@/components/Button/Button';
-import { limeOlive, tealP } from '@/assets/images/shapes/floaters';
+import { apricot, limeOlive, tealP } from '@/assets/images/shapes/floaters';
 import { scrollToId } from '@/lib/scrollToId';
 import styles from './CtaBanner.module.css';
 
@@ -7,6 +7,7 @@ import styles from './CtaBanner.module.css';
 const VARIANTS = {
   teal: { badge: tealP, button: 'teal' },
   lime: { badge: limeOlive, button: 'limeLight' },
+  coral: { badge: apricot, button: 'coralLight' },
 } as const satisfies Record<string, { badge: string; button: ButtonVariant }>;
 
 /** A route (`to`), an in-page section id to smooth-scroll to (`scrollTo`), or a click handler. */
