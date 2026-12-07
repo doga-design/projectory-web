@@ -31,7 +31,7 @@
 /* The apricot P, tilted back, lifted off the coral by a soft shadow. */
 .coral {
   --banner-bg: var(--brand-coral);
-  --badge-rotate: -12deg;
+  --badge-rotate: -9deg;
   --badge-shadow: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.16));
 }
 
