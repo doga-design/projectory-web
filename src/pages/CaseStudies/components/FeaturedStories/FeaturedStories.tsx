@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useInView } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
-import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { caseStudiesData } from '@/data/caseStudies';
 import Button from '@/components/Button/Button';
 import CloudinaryImage from '@/components/CloudinaryImage/CloudinaryImage';
@@ -21,6 +20,9 @@ interface FeaturedStoriesProps {
   title: string;
   studyIds: readonly string[];
 }
+
+/** The last two words joined by a no-break space, so a line never ends a block with one word. */
+const noWidow = (text: string) => text.trim().replace(/\s+(\S+)$/, '\u00A0$1');
 
 /** Where a slide sits from the one in the middle: -1 left, 1 right, 0 itself. Wraps, as the
     carousel loops. */
@@ -121,7 +123,7 @@ const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps)
             aria-label="Previous story"
             onClick={() => emblaApi?.scrollPrev()}
           >
-            <FiChevronLeft aria-hidden />
+            <span className={styles.chevron} aria-hidden />
           </button>
           <button
             type="button"
@@ -129,7 +131,7 @@ const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps)
             aria-label="Next story"
             onClick={() => emblaApi?.scrollNext()}
           >
-            <FiChevronRight aria-hidden />
+            <span className={styles.chevron} aria-hidden />
           </button>
         </div>
 
@@ -145,11 +147,11 @@ const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps)
                 inert={!isActive}
               >
                 <div className={styles.heading}>
-                  <h3 className={styles.headline}>{study.tagline.trim()}</h3>
-                  <p className={styles.name}>{study.name.trim()}</p>
+                  <h3 className={styles.headline}>{noWidow(study.tagline)}</h3>
+                  <p className={styles.name}>{noWidow(study.name)}</p>
                 </div>
                 <div className={styles.details}>
-                  <p className={styles.summary}>{study.summary}</p>
+                  <p className={styles.summary}>{noWidow(study.summary)}</p>
                   <Button variant="light" size="small" to={study.href}>
                     Learn More
                   </Button>
