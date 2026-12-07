@@ -8,10 +8,17 @@
 
 /* The middle slide is the page's content column; its neighbours fill the rest of the screen,
    smaller and dimmed, a --gap from it. On a shorter screen the slide is held to --stage-h, set by
-   useStageHeight so the whole section fits: its photo crops from 16:9 down to 2:1 first, and only
-   then does the slide narrow. */
+   useStageHeight so the whole section fits: its photo crops from 16:9 down to --widest first, then
+   the slide narrows, but never past --narrowest, so the copy under it (which takes its width) never
+   gets cramped; a very short screen gets a wider crop instead. */
 .carousel {
-  --slide: min(var(--content-width), 100cqw - 2 * var(--gutter), 2 * var(--stage-h, 100vh));
+  --widest: 2;
+  --narrowest: min(840px, 100cqw - 2 * var(--gutter));
+  --slide: min(
+    var(--content-width),
+    100cqw - 2 * var(--gutter),
+    max(var(--narrowest), var(--widest) * var(--stage-h, 100vh))
+  );
   --gap: var(--space-8);
   --side-scale: 0.79;
   --move: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -129,14 +136,11 @@
 /* ── The middle story's copy ─── */
 
 /* Every story's copy sits in the same cell, so the block is as tall as the tallest one. The old
-   copy fades out quickly; the new one rises in once the slides have mostly moved. It lines up with
-   the slide, but won't narrow past --copy-min: narrower copy would wrap taller and squeeze the
-   slide further. */
+   copy fades out quickly; the new one rises in once the slides have mostly moved. */
 .slides {
   --rise: 16px;
-  --copy-min: min(880px, 100cqw - 2 * var(--gutter));
   display: grid;
-  width: max(var(--slide), var(--copy-min));
+  width: var(--slide);
   margin-inline: auto;
 }
 
@@ -232,6 +236,28 @@
   font-size: var(--font-size-md);
   line-height: var(--leading-loose);
   color: var(--color-text);
+}
+
+/* Short desktop screens (laptops): a smaller headline and tighter spacing leave the slide more
+   height, and the photo may crop wider, so the slide stays wide enough for the copy under it to
+   line up with it, as on bigger screens. */
+@media (min-width: 769px) and (max-height: 1000px) {
+  .section {
+    gap: var(--space-7);
+  }
+
+  .carousel {
+    --widest: 2.4;
+    gap: var(--space-6);
+  }
+
+  .carousel > :last-child {
+    margin-top: var(--space-3);
+  }
+
+  .headline {
+    font-size: 26px;
+  }
 }
 
 /* Phones scroll the section: the slide keeps the column's width and a 4:3 photo. */
