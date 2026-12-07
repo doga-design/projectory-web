@@ -274,8 +274,11 @@
     gap: var(--space-6);
   }
 
+  /* The dots line up under the copy's left edge, below Learn More. */
   .carousel > :last-child {
-    margin-top: var(--space-4);
+    justify-content: flex-start;
+    width: var(--slide);
+    margin: var(--space-4) auto 0;
   }
 
   .card {
