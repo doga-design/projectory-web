@@ -6,19 +6,17 @@
   scroll-margin-top: 100px;
 }
 
-/* The middle slide is the page's content column; its neighbours fill the rest of the screen,
-   smaller and dimmed, a --gap from it. Slides, copy and dots fit the screen below the navbar
-   together (the header above scrolls by first): on a shorter screen the slide is held to --stage-h,
-   set by useStageHeight. Its photo crops from 16:9 down to --widest first, then the slide narrows,
-   but never past --narrowest, so the copy under it (which takes its width) never gets cramped; a
-   very short screen gets a wider crop instead. */
+/* The middle slide is at most the page's content column; its neighbours fill the rest of the
+   screen, smaller and dimmed, a --gap from it. Slides, copy and dots fit the screen below the
+   navbar together (the header above scrolls by first): on a shorter screen the slide narrows to
+   --stage-h, set by useStageHeight, keeping the photo 16:9 as in the design. It stops at
+   --narrowest, so the copy under it (which takes its width) never gets cramped. */
 .carousel {
-  --widest: 2.4;
-  --narrowest: min(840px, 100cqw - 2 * var(--gutter));
+  --narrowest: min(720px, 100cqw - 2 * var(--gutter));
   --slide: min(
     var(--content-width),
     100cqw - 2 * var(--gutter),
-    max(var(--narrowest), var(--widest) * var(--stage-h, 100vh))
+    max(var(--narrowest), var(--stage-h, 100vh) * 16 / 9)
   );
   --gap: var(--space-8);
   --side-scale: 0.79;
@@ -55,7 +53,7 @@
 
 .card {
   position: relative;
-  height: min(var(--stage-h, 100vh), var(--slide) * 9 / 16);
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border: var(--border-hairline);
   /* The big-card radius, as the site's other large media cards. */
@@ -240,6 +238,30 @@
   color: var(--color-text);
 }
 
+/* Short laptop screens: the copy and dots sit closer and a size down, as in the design, leaving
+   the slide the height to stay wide. */
+@media (min-width: 769px) and (max-height: 900px) {
+  .carousel {
+    gap: var(--space-6);
+  }
+
+  .carousel > :last-child {
+    margin-top: var(--space-6);
+  }
+
+  .headline {
+    font-size: 26px;
+  }
+
+  .details {
+    gap: var(--space-4);
+  }
+
+  .summary {
+    font-size: var(--font-size-s);
+  }
+}
+
 /* Phones scroll the section: the slide keeps the column's width and a 4:3 photo. */
 @media (max-width: 768px) {
   .section {
@@ -252,7 +274,6 @@
   }
 
   .card {
-    height: auto;
     aspect-ratio: 4 / 3;
   }
 
