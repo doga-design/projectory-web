@@ -28,8 +28,9 @@ interface TestimonialsProps {
 }
 
 /**
- * The featured testimonial, large, beside a wall of the rest that drifts upwards without end. The
- * wall is a screen tall, taller than the card, which stays put beside it as the page scrolls past.
+ * The featured testimonial, large, beside a wall of the rest that drifts upwards without end and
+ * scrolls, endlessly, under the wheel. The wall is a screen tall, taller than the card, which stays
+ * put beside it as the page scrolls past.
  * Smaller screens get a drifting row instead.
  */
 const Testimonials = ({ eyebrow, title, featured, cards }: TestimonialsProps) => {

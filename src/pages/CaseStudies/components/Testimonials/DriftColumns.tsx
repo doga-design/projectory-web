@@ -14,14 +14,14 @@ import styles from './DriftColumns.module.css';
 const DRIFT_SPEED = 24;
 /** How gently the wall eases to a stop and back up to speed. Seconds. */
 const EASE_SECONDS = 0.5;
-/** How quickly a keyboard-focused card is brought into place. Seconds. */
-const FOCUS_SECONDS = 0.12;
+/** How quickly a wheel turn, or a keyboard-focused card, is brought into place. Seconds. */
+const SCROLL_SECONDS = 0.12;
 /** Where a keyboard-focused card is brought to, from the top of the wall. */
 const FOCUS_INSET = 40;
 
 /** Share of the way to a target to cover this frame, whatever the frame rate. */
 const easeStep = (dt: number, seconds: number) => 1 - Math.exp(-dt / seconds);
-/** Remainder that's never negative, so a focused card can be brought back past the start. */
+/** Remainder that's never negative, so the wall can be scrolled back past its start. */
 const wrap = (value: number, size: number) => ((value % size) + size) % size;
 
 interface DriftColumnsProps<T> {
@@ -123,8 +123,8 @@ const Column = <T,>({
 
 /**
  * Side-by-side columns of cards that drift slowly upwards forever, easing to a stop while a card
- * is hovered or focused. The wheel is left to the page. Only the first copy of each column is
- * exposed to keyboards and screen readers.
+ * is hovered or focused. The wheel, over the wall, scrolls it instead of the page, either way and
+ * without end. Only the first copy of each column is exposed to keyboards and screen readers.
  */
 const DriftColumns = <T,>({ columns, getKey, renderItem, className }: DriftColumnsProps<T>) => {
   const wallRef = useRef<HTMLDivElement>(null);
@@ -137,6 +137,8 @@ const DriftColumns = <T,>({ columns, getKey, renderItem, className }: DriftColum
   const motionState = useRef({
     position: 0,
     velocity: 0,
+    /** Wheel travel not yet played out. */
+    pending: 0,
     hovering: false,
     focusTarget: null as number | null,
   });
@@ -146,7 +148,20 @@ const DriftColumns = <T,>({ columns, getKey, renderItem, className }: DriftColum
     if (!wall) return;
     const observer = new ResizeObserver(() => setWallHeight(wall.clientHeight));
     observer.observe(wall);
-    return () => observer.disconnect();
+
+    // Not passive: over the wall the wheel scrolls the wall, not the page.
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const state = motionState.current;
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? wall.clientHeight : 1;
+      state.pending += e.deltaY * unit;
+      state.focusTarget = null;
+    };
+    wall.addEventListener('wheel', onWheel, { passive: false });
+    return () => {
+      observer.disconnect();
+      wall.removeEventListener('wheel', onWheel);
+    };
   }, []);
 
   useAnimationFrame((_, delta) => {
@@ -157,10 +172,12 @@ const DriftColumns = <T,>({ columns, getKey, renderItem, className }: DriftColum
 
     const target = reducedMotion || state.hovering || state.focusTarget !== null ? 0 : DRIFT_SPEED;
     state.velocity += (target - state.velocity) * easeStep(dt, EASE_SECONDS);
-    state.position += state.velocity * dt;
+    const wheelStep = state.pending * easeStep(dt, SCROLL_SECONDS);
+    state.pending -= wheelStep;
+    state.position += state.velocity * dt + wheelStep;
 
     if (state.focusTarget !== null) {
-      state.position += (state.focusTarget - state.position) * easeStep(dt, FOCUS_SECONDS);
+      state.position += (state.focusTarget - state.position) * easeStep(dt, SCROLL_SECONDS);
     }
     position.set(state.position);
   });

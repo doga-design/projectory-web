@@ -8,8 +8,7 @@
   align-items: start;
   column-gap: var(--gap);
   min-height: 0;
-  /* Hidden, not clip: focus then scrolls the wall rather than the page (see the component). The
-     wheel still scrolls the page: a hidden overflow isn't scrolled by the user. */
+  /* Hidden, not clip: focus then scrolls the wall rather than the page (see the component). */
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
     to bottom,
