@@ -22,8 +22,9 @@
   text-align: left;
 }
 
+/* Near-square unless the layout sets --card-ratio. */
 .video {
-  aspect-ratio: 19 / 20;
+  aspect-ratio: var(--card-ratio, 19 / 20);
   cursor: pointer;
 }
 

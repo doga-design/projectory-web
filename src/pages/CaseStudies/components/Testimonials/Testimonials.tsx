@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import {
-  motion,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -11,6 +10,7 @@ import DriftRow from '@/components/DriftRow/DriftRow';
 import VideoLightbox from '@/components/VideoLightbox/VideoLightbox';
 import { cloudinaryVideoPoster, optimizeCloudinaryUrl } from '@/utils/cloudinaryHelpers';
 import SectionHeader from '../SectionHeader/SectionHeader';
+import DriftColumns from './DriftColumns';
 import { QuoteCard, VideoCard } from './TestimonialCard';
 import type { Testimonial, TestimonialQuote } from '../../caseStudiesPageData';
 import styles from './Testimonials.module.css';
@@ -38,41 +38,38 @@ interface TestimonialsProps {
 }
 
 /**
- * The featured testimonial, large, beside a wall of the rest. On wide screens the wall is its own
- * scroll area in a screen-tall box, fading at an edge while there's more past it; it hands the
- * scroll back to the page at either end. Smaller screens get a drifting row instead.
+ * The featured testimonial, large, beside a wall of the rest. On wide screens the wall is a screen
+ * tall and the card stays put beside it as the page scrolls past; the wall drifts upwards without
+ * end, scrolled by the wheel, starting a little low and rising into place as the section comes in.
+ * Smaller screens get a drifting row instead.
  */
 const Testimonials = ({ eyebrow, title, featured, cards }: TestimonialsProps) => {
+  const sectionRef = useRef<HTMLElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
-  const wallRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const [playing, setPlaying] = useState<Testimonial | null>(null);
-  const [edges, setEdges] = useState({ above: false, below: false });
 
   // The wall rises into place as the box comes up the screen, so it's clear there's more below.
   const { scrollYProgress } = useScroll({ target: boxRef, offset: ['start end', 'start 0.2'] });
   const smoothed = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
   const atRest = useMotionValue(1);
   const progress = reducedMotion ? atRest : smoothed;
-  const y = useTransform(progress, (p) => (1 - p * p * (3 - 2 * p)) * ENTRANCE_OFFSET);
+  const entrance = useTransform(progress, (p) => (1 - p * p * (3 - 2 * p)) * ENTRANCE_OFFSET);
 
-  // Which edges have more past them, so only those fade.
-  useEffect(() => {
-    const wall = wallRef.current;
-    if (!wall) return;
-    const update = () =>
-      setEdges({
-        above: wall.scrollTop > 1,
-        below: wall.scrollTop + wall.clientHeight < wall.scrollHeight - 1,
-      });
-    update();
-    wall.addEventListener('scroll', update, { passive: true });
-    const observer = new ResizeObserver(update);
-    observer.observe(wall);
-    return () => {
-      wall.removeEventListener('scroll', update);
-      observer.disconnect();
+  // The height of the header above the box, so the card can leave room for it: the section's first
+  // view, header and card together, then fits the screen too.
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const box = boxRef.current;
+    if (!section || !box) return;
+    const measure = () => {
+      const leadIn = box.getBoundingClientRect().top - section.getBoundingClientRect().top;
+      section.style.setProperty('--lead-in', `${Math.round(leadIn)}px`);
     };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
   const renderCard = (card: Card, index: number) => {
@@ -91,7 +88,7 @@ const Testimonials = ({ eyebrow, title, featured, cards }: TestimonialsProps) =>
   const keyOf = (card: Card) => (isQuote(card) ? `quote-${card.name}` : card.video);
 
   return (
-    <section className={styles.section}>
+    <section ref={sectionRef} className={styles.section}>
       <SectionHeader eyebrow={eyebrow} title={title} accent="coral" />
 
       <div ref={boxRef} className={styles.box}>
@@ -104,22 +101,13 @@ const Testimonials = ({ eyebrow, title, featured, cards }: TestimonialsProps) =>
           />
         </div>
 
-        <div
-          ref={wallRef}
+        <DriftColumns
           className={styles.wall}
-          data-more-above={edges.above || undefined}
-          data-more-below={edges.below || undefined}
-        >
-          <motion.div className={styles.columns} style={{ y }}>
-            {columns.map((column, i) => (
-              <ul key={i} className={styles.column}>
-                {column.map(({ card, index }) => (
-                  <li key={keyOf(card)}>{renderCard(card, index)}</li>
-                ))}
-              </ul>
-            ))}
-          </motion.div>
-        </div>
+          columns={columns}
+          getKey={({ card }) => keyOf(card)}
+          renderItem={({ card, index }) => renderCard(card, index)}
+          offset={entrance}
+        />
       </div>
 
       <div className={styles.row}>

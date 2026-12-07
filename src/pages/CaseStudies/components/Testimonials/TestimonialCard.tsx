@@ -1,12 +1,12 @@
-import { useState, type CSSProperties } from 'react';
-import { cloudinaryVideoPoster, cloudinaryVideoPreview } from '@/utils/cloudinaryHelpers';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { cloudinaryVideoFrom, cloudinaryVideoPoster } from '@/utils/cloudinaryHelpers';
 import type { Testimonial, TestimonialQuote } from '../../caseStudiesPageData';
 import styles from './TestimonialCard.module.css';
 
 type CardStyle = CSSProperties & { '--accent'?: string };
 
-/** A testimonial video's card: its still, which plays a short silent preview from there while hovered, and
-    who's speaking. The whole card opens the video, with sound. */
+/** A testimonial video's card: its still, which plays on from there, with sound, while hovered,
+    and who's speaking. The whole card opens the video from the start. */
 export const VideoCard = ({
   testimonial,
   accent,
@@ -19,9 +19,30 @@ export const VideoCard = ({
   featured?: boolean;
   onPlay: () => void;
 }) => {
-  // The preview is only fetched once the card is first hovered.
-  const [loadPreview, setLoadPreview] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [hovered, setHovered] = useState(false);
+  // The video is only fetched once the card is first hovered.
+  const [loaded, setLoaded] = useState(false);
   const poster = cloudinaryVideoPoster(testimonial.video, testimonial.still, featured ? 1200 : 700);
+
+  // Plays while hovered, with sound if the browser allows it (once the visitor has clicked or
+  // tapped anywhere on the page), else silently. Runs again once the first hover has mounted it.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !hovered) return;
+    let stillHovered = true;
+    video.muted = false;
+    video.play().catch((error: DOMException) => {
+      // Only a refusal of sound; a play cut short by leaving the card stays stopped.
+      if (!stillHovered || error.name !== 'NotAllowedError') return;
+      video.muted = true;
+      video.play().catch(() => {});
+    });
+    return () => {
+      stillHovered = false;
+      video.pause();
+    };
+  }, [hovered, loaded]);
 
   return (
     <button
@@ -29,19 +50,26 @@ export const VideoCard = ({
       className={`${styles.card} ${styles.video}${featured ? ` ${styles.featured}` : ''}`}
       style={{ '--accent': accent } as CardStyle}
       aria-label={`Play ${testimonial.name}’s testimonial`}
-      onPointerEnter={(e) => e.pointerType === 'mouse' && setLoadPreview(true)}
-      onClick={onPlay}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== 'mouse') return;
+        setLoaded(true);
+        setHovered(true);
+      }}
+      onPointerLeave={() => setHovered(false)}
+      onClick={() => {
+        // The full video takes over; the preview mustn't play on under it.
+        setHovered(false);
+        onPlay();
+      }}
     >
       <span className={styles.mediaFrame} aria-hidden>
         <img className={styles.media} src={poster} alt="" loading="lazy" decoding="async" />
-        {loadPreview && (
+        {loaded && (
           <video
+            ref={videoRef}
             className={`${styles.media} ${styles.preview}`}
-            src={cloudinaryVideoPreview(testimonial.video, testimonial.still)}
+            src={cloudinaryVideoFrom(testimonial.video, testimonial.still)}
             poster={poster}
-            preload="none"
-            autoPlay
-            muted
             loop
             playsInline
           />

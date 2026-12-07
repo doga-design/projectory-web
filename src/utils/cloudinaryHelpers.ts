@@ -40,7 +40,8 @@ export function cloudinaryVideoPoster(video: string, at = 3, width = 900): strin
   );
 }
 
-/** A short, silent, small cut of a Cloudinary video, for previews that play on hover. */
-export function cloudinaryVideoPreview(video: string, at = 3, seconds = 6): string {
-  return optimizeCloudinaryUrl(video, `so_${at},du_${seconds},w_640,ac_none,q_auto`);
+/** A Cloudinary video from `at` seconds on, small, with its sound: for previews that play on
+    hover. */
+export function cloudinaryVideoFrom(video: string, at: number): string {
+  return optimizeCloudinaryUrl(video, `so_${at},w_640,q_auto`);
 }
