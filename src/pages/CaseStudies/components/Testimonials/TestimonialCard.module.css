@@ -155,3 +155,25 @@
   gap: var(--block-2);
   aspect-ratio: 19 / 26;
 }
+
+/* Phones: smaller copy on the featured card, so it covers only the foot of the video, over a
+   deeper shade that starts higher, as the copy does. */
+@media (max-width: 600px) {
+  .featured {
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .featured::after {
+    background: linear-gradient(to bottom, transparent 25%, rgba(0, 0, 0, 0.88) 100%);
+  }
+
+  .featured .quote {
+    font-size: var(--font-size-sm);
+    line-height: var(--leading-relaxed);
+  }
+
+  .featured .caption {
+    font-size: var(--font-size-s);
+  }
+}

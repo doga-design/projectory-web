@@ -116,9 +116,25 @@
   --column: calc(100cqw - 2 * var(--gutter));
 }
 
-/* In the row every card is the same shape, quotes included. */
+/* In the row every card is the same shape, quotes included: each stretches to the tallest, and
+   quotes are set a size down so none outgrows the video cards. */
+.drift li {
+  display: flex;
+}
+
 .drift li > figure {
   aspect-ratio: 19 / 20;
+}
+
+.drift blockquote {
+  font-size: var(--font-size-md);
+}
+
+@container (max-width: 600px) {
+  .drift blockquote {
+    font-size: 16px;
+    line-height: var(--leading-relaxed);
+  }
 }
 
 @container (max-width: 600px) {
