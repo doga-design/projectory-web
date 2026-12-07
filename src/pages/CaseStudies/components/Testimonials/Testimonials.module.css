@@ -4,21 +4,22 @@
   gap: var(--block-2);
 }
 
-/* Wide screens: the wall is the screen's height below the navbar (the 100px every in-page link
-   leaves, and a little breathing room). The card is shorter by the header above it (--lead-in,
-   measured), so header and card fit the screen together; then, as the page scrolls on, the card
-   sticks just under the navbar while the wall runs past it. */
+/* Wide screens: the card is the screen's height below the navbar (the 100px every in-page link
+   leaves, and a little breathing room) less the header above it (--lead-in, measured), so header
+   and card fit the screen together. The wall runs a little taller; as the page scrolls on, the
+   card sticks under the navbar while the wall's end passes it. */
 @media (min-width: 1025px) {
   .box {
+    --card-h: calc(max(560px, 100dvh - 130px) - var(--lead-in, 0px));
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
     column-gap: var(--space-6);
     width: min(var(--content-width), 100% - 2 * var(--gutter));
-    height: max(560px, 100dvh - 130px);
+    height: calc(var(--card-h) + var(--block-5));
     margin-inline: auto;
-    /* The featured card is sized from the box. */
-    container-type: size;
+    /* The featured card's width is held to a share of the box's. */
+    container-type: inline-size;
   }
 
   /* A little taller than wide, and on bigger screens held to just under half the width. */
@@ -27,12 +28,79 @@
     position: sticky;
     /* The navbar floats 18px from the top and is 72px tall: the same 18px again below it. */
     top: calc(18px + 72px + 18px);
-    width: min((100cqh - var(--lead-in, 0px)) * 0.9, 48cqw);
+    width: min(var(--card-h) * 0.9, 48cqw);
   }
+}
 
-  .wall {
-    align-self: stretch;
-  }
+/* ── The wall ─── */
+
+/* Fades in at an edge only while there's more past it. Registered, so the fade can ease in. */
+@property --fade-above {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-below {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.wall {
+  --fade-above: 0px;
+  --fade-below: 0px;
+  align-self: stretch;
+  min-height: 0;
+  overflow-y: auto;
+  /* At either end the scroll carries on to the page. */
+  overscroll-behavior-y: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--fade-above),
+    #000 calc(100% - var(--fade-below)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--fade-above),
+    #000 calc(100% - var(--fade-below)),
+    transparent
+  );
+  transition:
+    --fade-above var(--transition-base),
+    --fade-below var(--transition-base);
+}
+
+.wall::-webkit-scrollbar {
+  display: none;
+}
+
+.wall[data-more-above] {
+  --fade-above: var(--block-4);
+}
+
+.wall[data-more-below] {
+  --fade-below: calc(160px + 40 * var(--scale-ramp));
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  column-gap: var(--space-4);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* ── Smaller screens: the featured card, then the drifting row ─── */
