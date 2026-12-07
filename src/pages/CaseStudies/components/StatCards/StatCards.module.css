@@ -143,6 +143,12 @@
     --fan-x: -78%;
   }
 
+  /* The middle card leads: a little bigger, and raised above the other two. */
+  .card:nth-child(2) {
+    --fan-y: -12%;
+    scale: 1.1;
+  }
+
   .card:nth-child(3) {
     --fan-x: 77%;
   }
