@@ -1,6 +1,7 @@
 import Button from '@/components/Button/Button';
+import DriftRow from '@/components/DriftRow/DriftRow';
+import ProductCard from '@/components/ProductCard/ProductCard';
 import type { Product } from '@/types/product';
-import ProductDrift from './ProductDrift';
 import styles from './ProductShowcase.module.css';
 
 interface ProductShowcaseProps {
@@ -26,7 +27,12 @@ const ProductShowcase = ({ eyebrow, title, body, cta, products }: ProductShowcas
           </Button>
         </div>
       </div>
-      <ProductDrift products={products} />
+      <DriftRow
+        items={products}
+        getKey={(product) => product.id}
+        renderItem={(product) => <ProductCard product={product} />}
+        className={styles.drift}
+      />
     </section>
   );
 };
