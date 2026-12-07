@@ -1,18 +1,19 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: var(--block-2);
+  gap: var(--block-4);
   /* Clears the fixed navbar when the hero's button scrolls here. */
   scroll-margin-top: 100px;
 }
 
 /* The middle slide is the page's content column; its neighbours fill the rest of the screen,
-   smaller and dimmed, a --gap from it. On a shorter screen the slide is held to --stage-h, set by
-   useStageHeight so the whole section fits: its photo crops from 16:9 down to --widest first, then
-   the slide narrows, but never past --narrowest, so the copy under it (which takes its width) never
-   gets cramped; a very short screen gets a wider crop instead. */
+   smaller and dimmed, a --gap from it. Slides, copy and dots fit the screen below the navbar
+   together (the header above scrolls by first): on a shorter screen the slide is held to --stage-h,
+   set by useStageHeight. Its photo crops from 16:9 down to --widest first, then the slide narrows,
+   but never past --narrowest, so the copy under it (which takes its width) never gets cramped; a
+   very short screen gets a wider crop instead. */
 .carousel {
-  --widest: 2;
+  --widest: 2.4;
   --narrowest: min(840px, 100cqw - 2 * var(--gutter));
   --slide: min(
     var(--content-width),
@@ -31,7 +32,7 @@
 }
 
 .carousel > :last-child {
-  margin-top: var(--space-4);
+  margin-top: var(--block-2);
 }
 
 .viewport {
@@ -57,7 +58,8 @@
   height: min(var(--stage-h, 100vh), var(--slide) * 9 / 16);
   overflow: hidden;
   border: var(--border-hairline);
-  border-radius: var(--radius-md);
+  /* The big-card radius, as the site's other large media cards. */
+  border-radius: var(--radius-xl);
   background: var(--color-surface);
   transition:
     scale var(--move),
@@ -213,7 +215,7 @@
 }
 
 .headline {
-  max-width: 15em;
+  max-width: 12em;
   font-family: var(--font-medium);
   font-size: var(--font-size-2xl);
   font-weight: 500;
@@ -238,30 +240,12 @@
   color: var(--color-text);
 }
 
-/* Short desktop screens (laptops): a smaller headline and tighter spacing leave the slide more
-   height, and the photo may crop wider, so the slide stays wide enough for the copy under it to
-   line up with it, as on bigger screens. */
-@media (min-width: 769px) and (max-height: 1000px) {
-  .section {
-    gap: var(--space-7);
-  }
-
-  .carousel {
-    --widest: 2.4;
-    gap: var(--space-6);
-  }
-
-  .carousel > :last-child {
-    margin-top: var(--space-3);
-  }
-
-  .headline {
-    font-size: 26px;
-  }
-}
-
 /* Phones scroll the section: the slide keeps the column's width and a 4:3 photo. */
 @media (max-width: 768px) {
+  .section {
+    gap: var(--block-2);
+  }
+
   .carousel {
     --slide: calc(100cqw - 2 * var(--gutter));
     --gap: var(--space-4);
