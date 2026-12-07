@@ -1,12 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'framer-motion';
 import DriftRow from '@/components/DriftRow/DriftRow';
 import VideoLightbox from '@/components/VideoLightbox/VideoLightbox';
 import { cloudinaryVideoPoster, optimizeCloudinaryUrl } from '@/utils/cloudinaryHelpers';
@@ -24,9 +16,6 @@ const ACCENTS = [
   'var(--brand-teal)',
 ] as const;
 
-/** How far below its place the wall starts, before gliding up as the section comes in. */
-const ENTRANCE_OFFSET = 120;
-
 type Card = Testimonial | TestimonialQuote;
 const isQuote = (card: Card): card is TestimonialQuote => !('video' in card);
 
@@ -40,24 +29,16 @@ interface TestimonialsProps {
 /**
  * The featured testimonial, large, beside a wall of the rest. On wide screens the wall is its own
  * scroll area, fading at an edge while there's more past it and handing the scroll back to the
- * page at either end; it starts a little low and rises into place as the section comes in. The
- * wall is a screen tall, taller than the card, which stays put beside it as the page scrolls past.
+ * page at either end. The wall is a screen tall, taller than the card, which stays put beside it
+ * as the page scrolls past.
  * Smaller screens get a drifting row instead.
  */
 const Testimonials = ({ eyebrow, title, featured, cards }: TestimonialsProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const wallRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
   const [playing, setPlaying] = useState<Testimonial | null>(null);
   const [edges, setEdges] = useState({ above: false, below: false });
-
-  // The wall rises into place as the box comes up the screen, so it's clear there's more below.
-  const { scrollYProgress } = useScroll({ target: boxRef, offset: ['start end', 'start 0.2'] });
-  const smoothed = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
-  const atRest = useMotionValue(1);
-  const progress = reducedMotion ? atRest : smoothed;
-  const y = useTransform(progress, (p) => (1 - p * p * (3 - 2 * p)) * ENTRANCE_OFFSET);
 
   // Which edges have more past them, so only those fade.
   useEffect(() => {
@@ -129,7 +110,7 @@ const Testimonials = ({ eyebrow, title, featured, cards }: TestimonialsProps) =>
           data-more-above={edges.above || undefined}
           data-more-below={edges.below || undefined}
         >
-          <motion.div className={styles.columns} style={{ y }}>
+          <div className={styles.columns}>
             {columns.map((column, i) => (
               <ul key={i} className={styles.column}>
                 {column.map(({ card, index }) => (
@@ -137,7 +118,7 @@ const Testimonials = ({ eyebrow, title, featured, cards }: TestimonialsProps) =>
                 ))}
               </ul>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
 
