@@ -38,8 +38,9 @@
   list-style: none;
 }
 
-/* --p runs 0 to 1 as the card comes in: from stacked under the middle card and lower down, to its
-   place in the fan. --fan-x and --fan-y are shares of the card's own size. */
+/* Each card rests in the fan (--fan-*, shares of its own size) and, as --p runs 0 to 1 with the
+   scroll, settles there from a small offset (--in-*): the same few dozen pixels and degrees the
+   Get Started cards travel. */
 .card {
   --p: 1;
   position: absolute;
@@ -55,9 +56,9 @@
   box-shadow: var(--glass-shadow);
   -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
-  translate: calc(var(--fan-x) * var(--p)) calc(var(--fan-y) + (1 - var(--p)) * 40%);
-  rotate: calc(var(--fan-r) * var(--p));
-  opacity: clamp(0, var(--p) * 2.5, 1);
+  translate: calc(var(--fan-x) + (1 - var(--p)) * var(--in-x))
+    calc(var(--fan-y) + (1 - var(--p)) * var(--in-y));
+  rotate: calc(var(--fan-r) + (1 - var(--p)) * var(--in-r));
   will-change: translate, rotate;
 }
 
@@ -65,19 +66,28 @@
   --fan-x: -88%;
   --fan-y: 26%;
   --fan-r: -20deg;
+  --in-x: 24px;
+  --in-y: 40px;
+  --in-r: -4deg;
 }
 
-/* Each card lies on the one to its left, as in the order they deal out. */
+/* Each card lies on the one to its left. */
 .card:nth-child(2) {
   --fan-x: 0%;
   --fan-y: 0%;
   --fan-r: 2deg;
+  --in-x: 0px;
+  --in-y: 36px;
+  --in-r: -2deg;
 }
 
 .card:nth-child(3) {
   --fan-x: 87%;
   --fan-y: 30%;
   --fan-r: 22deg;
+  --in-x: -24px;
+  --in-y: 44px;
+  --in-r: 4deg;
 }
 
 .label,
@@ -94,15 +104,17 @@
 }
 
 .value {
+  display: flex;
+  align-items: baseline;
   font-family: var(--font-medium);
   font-size: calc(0.26 * var(--card));
   font-weight: 500;
   line-height: var(--leading-none);
-  /* Every digit the same width, so the number doesn't shuffle sideways as it counts. */
+  /* Every digit the same width, so each reel is too. */
   font-variant-numeric: tabular-nums;
 }
 
-/* Global `*` sets the Regular font on every element, so the count opts back in. */
+/* Global `*` sets the Regular font on every element, so the number opts back in. */
 .value * {
   font-family: inherit;
 }

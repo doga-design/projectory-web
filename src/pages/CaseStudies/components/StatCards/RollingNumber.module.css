@@ -1,0 +1,33 @@
+.number {
+  display: inline-flex;
+}
+
+/* One digit tall. The top and bottom edges fade, so digits glide in and out rather than being cut;
+   a resting digit sits clear of the fade. */
+.window {
+  display: block;
+  height: 1.1em;
+  overflow: clip;
+  line-height: 1.1;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* 0 to 9 stacked; the reel lifts to show --digit, in one long, soft pass. */
+.reel {
+  display: flex;
+  flex-direction: column;
+  translate: 0 calc(-1.1em * var(--digit));
+  transition: translate 1.6s cubic-bezier(0.16, 1, 0.3, 1) var(--delay);
+}
+
+/* Global `*` sets the Regular font on every element, so the digits take the number's. */
+.number * {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel {
+    transition: none;
+  }
+}
