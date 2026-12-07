@@ -1,0 +1,156 @@
+/* Testimonial cards
+ * ═════════════════
+ * Near-square video cards, as in the design, and quote cards a little taller. Hover effects are
+ * for real pointers only; on touch a tap just plays the video. */
+
+.card {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-6);
+  /* Clip, not hidden: the aspect ratio then stays a minimum, and a long quote grows the card. */
+  overflow: clip;
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+}
+
+.video {
+  aspect-ratio: 19 / 20;
+  cursor: pointer;
+}
+
+/* Image and preview zoom as one: the preview mounts on first hover, so scaling it separately would
+   make it start at full zoom while the image is still easing there. */
+.mediaFrame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transition: transform var(--transition-base);
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview {
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+/* Bottom shade, so the copy reads on any frame. */
+.video::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, transparent 45%, rgba(0, 0, 0, 0.75) 100%);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .video:hover .preview {
+    opacity: 1;
+  }
+}
+
+/* Spills past the frame by at least 10px per side: the smallest card is about 260px. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .video:hover .mediaFrame {
+    transform: scale(1.08);
+  }
+}
+
+.video:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--font-size-sm);
+  line-height: var(--leading-snug);
+}
+
+/* Global `*` sets the Regular font on every element, so the name opts back in. */
+.name {
+  font-family: var(--font-medium);
+  color: var(--accent);
+}
+
+.role {
+  font-family: var(--font-body);
+  color: var(--color-text);
+}
+
+.quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: calc(18px + 4 * var(--scale-ramp));
+  line-height: var(--leading-loose);
+  color: var(--color-text);
+}
+
+/* ── The featured card ─── */
+
+.featured {
+  gap: var(--space-6);
+}
+
+.featured .quote {
+  max-width: 22em;
+  font-size: calc(22px + 4 * var(--scale-ramp));
+}
+
+.featured .caption {
+  font-size: var(--font-size-lg);
+}
+
+/* Dark glass, as the site's eyebrow pills. Kept at the top, clear of the copy at the foot. */
+.tag {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  margin-bottom: auto;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-body);
+  font-size: var(--font-size-s);
+  line-height: var(--leading-none);
+  color: var(--color-text);
+}
+
+/* ── Quote card ─── */
+
+/* Taller than a video card, with the quote at the top and who said it at the foot. */
+.quoteCard {
+  justify-content: space-between;
+  gap: var(--block-2);
+  aspect-ratio: 19 / 26;
+}

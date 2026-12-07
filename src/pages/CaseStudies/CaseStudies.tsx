@@ -8,7 +8,8 @@ import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { pageMeta } from '@/config/seo';
 import StatCards from './components/StatCards/StatCards';
 import FeaturedStories from './components/FeaturedStories/FeaturedStories';
-import { ctaBanner, featuredStories, stats } from './caseStudiesPageData';
+import Testimonials from './components/Testimonials/Testimonials';
+import { ctaBanner, featuredStories, stats, testimonials } from './caseStudiesPageData';
 import styles from './CaseStudies.module.css';
 
 const CaseStudies = () => {
@@ -35,6 +36,7 @@ const CaseStudies = () => {
         <div className={styles.sections}>
           <StatCards stats={stats} />
           <FeaturedStories {...featuredStories} />
+          <Testimonials {...testimonials} />
         </div>
 
         <CtaBanner variant="coral" {...ctaBanner} />

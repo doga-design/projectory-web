@@ -1,0 +1,149 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--block-4);
+}
+
+/* The page column, a screen tall below the navbar, so the whole box and both its fades can be seen
+   while the wall scrolls. Never shorter than the featured card. */
+.box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--space-6);
+  width: min(var(--content-width), 100% - 2 * var(--gutter));
+  height: max(600px, 100dvh - 140px);
+  margin-inline: auto;
+}
+
+/* Square-ish, as in the design, unless the box is shorter. */
+.featured {
+  min-height: 0;
+}
+
+.featured > * {
+  max-height: 100%;
+}
+
+/* ── The wall ─── */
+
+/* Fades in at an edge only while there's more past it. Registered, so the fade can ease in. */
+@property --fade-above {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-below {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.wall {
+  --fade-above: 0px;
+  --fade-below: 0px;
+  min-height: 0;
+  overflow-y: auto;
+  /* At either end the scroll carries on to the page. */
+  overscroll-behavior-y: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--fade-above),
+    #000 calc(100% - var(--fade-below)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--fade-above),
+    #000 calc(100% - var(--fade-below)),
+    transparent
+  );
+  transition:
+    --fade-above var(--transition-base),
+    --fade-below var(--transition-base);
+}
+
+.wall::-webkit-scrollbar {
+  display: none;
+}
+
+.wall[data-more-above] {
+  --fade-above: var(--block-4);
+}
+
+.wall[data-more-below] {
+  --fade-below: calc(160px + 40 * var(--scale-ramp));
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  column-gap: var(--space-4);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── Smaller screens: the featured card, then the drifting row ─── */
+
+.row {
+  display: none;
+}
+
+.drift {
+  --cards: 2.6;
+  --gap: var(--space-4);
+  --column: calc(100cqw - 2 * var(--gutter));
+}
+
+/* In the row every card is the same shape, quotes included. */
+.drift li > figure {
+  aspect-ratio: 19 / 20;
+}
+
+@container (max-width: 600px) {
+  .drift {
+    --cards: 1;
+    --gap: var(--space-3);
+    --column: min(66cqw, 300px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .section {
+    gap: var(--block-2);
+  }
+
+  .box {
+    display: block;
+    height: auto;
+  }
+
+  .featured > * {
+    aspect-ratio: 4 / 3;
+  }
+
+  .wall {
+    display: none;
+  }
+
+  .row {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .featured > * {
+    aspect-ratio: 19 / 20;
+  }
+}
