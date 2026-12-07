@@ -33,8 +33,20 @@
   margin-top: var(--space-7);
 }
 
+/* The slides, and the phone arrows over them. Isolated, so the arrows sit above the slides' shade
+   and tint. */
+.stage {
+  position: relative;
+  isolation: isolate;
+}
+
 .viewport {
   overflow: hidden;
+}
+
+/* Phones only: glass arrows at the middle photo's sides, centred on its height. */
+.arrow {
+  display: none;
 }
 
 .track {
@@ -250,7 +262,7 @@
   }
 
   .headline {
-    font-size: 26px;
+    font-size: var(--font-size-xl);
   }
 
   .details {
@@ -291,12 +303,65 @@
     height: 28px;
   }
 
+  /* The Product page carousel's arrow (its glass cursor), a size down for a phone. */
+  .arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 4;
+    display: block;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.1);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    translate: 0 -50%;
+    cursor: pointer;
+  }
+
+  .arrow:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+  }
+
+  .arrowPrev {
+    left: calc((100% - var(--slide)) / 2 + var(--space-3));
+  }
+
+  .arrowNext {
+    right: calc((100% - var(--slide)) / 2 + var(--space-3));
+  }
+
+  .chevron {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid var(--white);
+    border-right: 2px solid var(--white);
+  }
+
+  .arrowPrev .chevron {
+    transform: translate(-40%, -50%) rotate(-135deg);
+  }
+
+  .arrowNext .chevron {
+    transform: translate(-60%, -50%) rotate(45deg);
+  }
+
   .slides > .copy {
     grid-template-columns: 1fr;
     row-gap: var(--space-5);
   }
 
+  /* The title runs the copy's full width: a phone column is narrower than the desktop cap. */
   .headline {
+    max-width: none;
     font-size: var(--font-size-xl);
+    text-wrap: pretty;
   }
 }

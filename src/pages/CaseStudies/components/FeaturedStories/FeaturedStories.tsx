@@ -21,6 +21,9 @@ interface FeaturedStoriesProps {
   studyIds: readonly string[];
 }
 
+/** The last two words joined by a no-break space, so a line never ends a block with one word. */
+const noWidow = (text: string) => text.trim().replace(/\s+(\S+)$/, '\u00A0$1');
+
 /** Where a slide sits from the one in the middle: -1 left, 1 right, 0 itself. Wraps, as the
     carousel loops. */
 const placeOf = (index: number, selected: number, count: number) => {
@@ -29,7 +32,8 @@ const placeOf = (index: number, selected: number, count: number) => {
 };
 
 /** A looping carousel of case studies, one in the middle with its neighbours peeking in at the
-    sides, that moves on by itself. The middle one's copy sits below it. */
+    sides, that moves on by itself. The middle one's copy sits below it. On phones, where the
+    neighbours are slivers too thin to tap, arrows over the middle one step either way. */
 const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps) => {
   const navigate = useNavigate();
   const sectionRef = useRef<HTMLElement>(null);
@@ -40,7 +44,7 @@ const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps)
   const [selected, setSelected] = useState(0);
   // Mouse only, so a tap on touch can't leave the cycle stuck paused.
   const [hovered, setHovered] = useState(false);
-  // A keyboard user on Learn More or a dot.
+  // A keyboard user on Learn More, an arrow or a dot. A tap that focuses an arrow doesn't count.
   const [focused, setFocused] = useState(false);
   const paused = !inView || hovered || focused;
 
@@ -77,7 +81,7 @@ const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps)
       ref={sectionRef}
       id={id}
       className={styles.section}
-      onFocus={() => setFocused(true)}
+      onFocus={(e) => e.target.matches(':focus-visible') && setFocused(true)}
       onBlur={() => setFocused(false)}
     >
       <SectionHeader eyebrow={eyebrow} title={title} accent="lime" />
@@ -88,28 +92,47 @@ const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps)
         onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
         onPointerLeave={(e) => e.pointerType === 'mouse' && setHovered(false)}
       >
-        <div className={styles.viewport} ref={emblaRef}>
-          <ul ref={stageRef} className={styles.track}>
-            {studies.map((study, index) => (
-              // Embla measures the slide itself, so the shrinking happens on the card inside it.
-              <li
-                key={study.id}
-                className={styles.slide}
-                data-place={placeOf(index, selected, count)}
-                onClick={() => onSlideClick(index)}
-              >
-                <div className={styles.card}>
-                  <CloudinaryImage
-                    className={styles.image}
-                    src={study.cardImage}
-                    alt={study.name.trim()}
-                    draggable={false}
-                  />
-                  <img className={styles.logo} src={study.clientLogo} alt="" draggable={false} />
-                </div>
-              </li>
-            ))}
-          </ul>
+        <div className={styles.stage}>
+          <div className={styles.viewport} ref={emblaRef}>
+            <ul ref={stageRef} className={styles.track}>
+              {studies.map((study, index) => (
+                // Embla measures the slide itself, so the shrinking happens on the card inside it.
+                <li
+                  key={study.id}
+                  className={styles.slide}
+                  data-place={placeOf(index, selected, count)}
+                  onClick={() => onSlideClick(index)}
+                >
+                  <div className={styles.card}>
+                    <CloudinaryImage
+                      className={styles.image}
+                      src={study.cardImage}
+                      alt={study.name.trim()}
+                      draggable={false}
+                    />
+                    <img className={styles.logo} src={study.clientLogo} alt="" draggable={false} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            className={`${styles.arrow} ${styles.arrowPrev}`}
+            aria-label="Previous story"
+            onClick={() => emblaApi?.scrollPrev()}
+          >
+            <span className={styles.chevron} aria-hidden />
+          </button>
+          <button
+            type="button"
+            className={`${styles.arrow} ${styles.arrowNext}`}
+            aria-label="Next story"
+            onClick={() => emblaApi?.scrollNext()}
+          >
+            <span className={styles.chevron} aria-hidden />
+          </button>
         </div>
 
         {/* Every study's copy sits in the same cell, so the block is always as tall as the
@@ -124,11 +147,11 @@ const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps)
                 inert={!isActive}
               >
                 <div className={styles.heading}>
-                  <h3 className={styles.headline}>{study.tagline.trim()}</h3>
-                  <p className={styles.name}>{study.name.trim()}</p>
+                  <h3 className={styles.headline}>{noWidow(study.tagline)}</h3>
+                  <p className={styles.name}>{noWidow(study.name)}</p>
                 </div>
                 <div className={styles.details}>
-                  <p className={styles.summary}>{study.summary}</p>
+                  <p className={styles.summary}>{noWidow(study.summary)}</p>
                   <Button variant="light" size="small" to={study.href}>
                     Learn More
                   </Button>

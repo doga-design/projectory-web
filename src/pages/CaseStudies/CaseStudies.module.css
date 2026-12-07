@@ -44,12 +44,21 @@
   --gutter: 50px;
 }
 
-/* Full width, so a section can run its shapes or slides to the screen edges. */
+/* Full width, so a section can run its shapes or slides to the screen edges. The stats lead
+   straight into the stories, so that step is shorter than the rest. */
 .sections {
+  --section-gap: calc(190px + 48 * var(--scale-ramp));
   display: flex;
   flex-direction: column;
-  gap: calc(190px + 48 * var(--scale-ramp));
-  padding-bottom: calc(190px + 48 * var(--scale-ramp));
+  padding-bottom: var(--section-gap);
+}
+
+.sections > * + * {
+  margin-top: var(--section-gap);
+}
+
+.sections > :first-child + * {
+  margin-top: var(--block-4);
 }
 
 @media (max-width: 768px) {
@@ -58,8 +67,11 @@
   }
 
   .sections {
-    gap: 130px;
-    padding-bottom: 130px;
+    --section-gap: 130px;
+  }
+
+  .sections > :first-child + * {
+    margin-top: var(--block-3);
   }
 }
 

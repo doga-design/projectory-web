@@ -1,48 +1,52 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { cloudinaryVideoFrom, cloudinaryVideoPoster } from '@/utils/cloudinaryHelpers';
+import { useReducedMotion } from 'framer-motion';
+import { cloudinaryVideoPoster, cloudinaryVideoPreview } from '@/utils/cloudinaryHelpers';
 import type { Testimonial, TestimonialQuote } from '../../caseStudiesPageData';
 import styles from './TestimonialCard.module.css';
 
 type CardStyle = CSSProperties & { '--accent'?: string };
 
-/** A testimonial video's card: its still, which plays on from there, with sound, while hovered,
-    and who's speaking. The whole card opens the video from the start. */
+/** A testimonial video's card: its still, which plays on from there, silently, and who's speaking.
+    The featured card plays on its own; the others while hovered. The whole card opens the video
+    from the start, with its sound. */
 export const VideoCard = ({
   testimonial,
   accent,
   featured,
+  paused,
   onPlay,
 }: {
   testimonial: Testimonial & { quote?: string };
   accent: string;
-  /** The large card: a tag, and the quote over the video. */
+  /** The large card: a tag, the quote over the video, and a preview that plays by itself. */
   featured?: boolean;
+  /** The full video is open: the featured card's preview holds still under it. */
+  paused?: boolean;
   onPlay: () => void;
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const reducedMotion = useReducedMotion();
+  const autoPlays = featured && !reducedMotion;
   const [hovered, setHovered] = useState(false);
-  // The video is only fetched once the card is first hovered.
-  const [loaded, setLoaded] = useState(false);
+  // A small card's video is only fetched once the card is first hovered.
+  const [loaded, setLoaded] = useState(!!featured);
   const poster = cloudinaryVideoPoster(testimonial.video, testimonial.still, featured ? 1200 : 700);
 
-  // Plays while hovered, with sound if the browser allows it (once the visitor has clicked or
-  // tapped anywhere on the page), else silently. Runs again once the first hover has mounted it.
+  // A small card plays while hovered. Runs again once the first hover has mounted the video.
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !hovered) return;
-    let stillHovered = true;
-    video.muted = false;
-    video.play().catch((error: DOMException) => {
-      // Only a refusal of sound; a play cut short by leaving the card stays stopped.
-      if (!stillHovered || error.name !== 'NotAllowedError') return;
-      video.muted = true;
-      video.play().catch(() => {});
-    });
-    return () => {
-      stillHovered = false;
-      video.pause();
-    };
-  }, [hovered, loaded]);
+    if (featured || !video || !hovered) return;
+    video.play().catch(() => {});
+    return () => video.pause();
+  }, [featured, hovered, loaded]);
+
+  // The featured card plays on its own, except under the full video.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!autoPlays || !video) return;
+    if (paused) video.pause();
+    else video.play().catch(() => {});
+  }, [autoPlays, paused]);
 
   return (
     <button
@@ -68,8 +72,10 @@ export const VideoCard = ({
           <video
             ref={videoRef}
             className={`${styles.media} ${styles.preview}`}
-            src={cloudinaryVideoFrom(testimonial.video, testimonial.still)}
+            src={cloudinaryVideoPreview(testimonial.video, testimonial.still)}
             poster={poster}
+            autoPlay={autoPlays}
+            muted
             loop
             playsInline
           />
