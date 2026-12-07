@@ -28,11 +28,10 @@
   --badge-rotate: 21deg;
 }
 
-/* The apricot P, mirrored, lifted off the coral by a soft shadow. */
+/* The apricot P, tilted back, lifted off the coral by a soft shadow. */
 .coral {
   --banner-bg: var(--brand-coral);
-  --badge-rotate: 12deg;
-  --badge-flip: -1;
+  --badge-rotate: -12deg;
   --badge-shadow: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.16));
 }
 
@@ -52,7 +51,6 @@
   pointer-events: none;
   z-index: 2;
   rotate: var(--badge-rotate);
-  scale: var(--badge-flip, 1) 1;
   /* Follows the shape's outline, as a box-shadow can't. */
   filter: var(--badge-shadow, none);
   animation: bob 4.2s ease-in-out 0.6s infinite alternate;
