@@ -118,6 +118,8 @@
 
 .featured {
   gap: var(--space-6);
+  /* The big-card radius, as the site's other large media cards. */
+  border-radius: var(--radius-xl);
 }
 
 .featured .quote {

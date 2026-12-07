@@ -4,14 +4,13 @@
   gap: var(--block-2);
 }
 
-/* Wide screens: the card is the screen's height below the navbar (the 100px every in-page link
-   leaves, and a little breathing room) less the header above it (--lead-in, measured), so header
-   and card fit the screen together. The wall is the full screen's height, taller by the header;
-   as the page scrolls on, the card sticks under the navbar while the wall's end passes it. */
+/* Wide screens: the box is the screen's height below the navbar (the 100px every in-page link
+   leaves, and a little breathing room); the header above it scrolls by first. The card fits it,
+   and the wall is as tall; as the page scrolls on, the card sticks under the navbar while the
+   wall's end passes it. */
 @media (min-width: 1025px) {
   .box {
     --screen-h: max(560px, 100dvh - 130px);
-    --card-h: calc(var(--screen-h) - var(--lead-in, 0px));
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
@@ -29,7 +28,14 @@
     position: sticky;
     /* The navbar floats 18px from the top and is 72px tall: the same 18px again below it. */
     top: calc(18px + 72px + 18px);
-    width: min(var(--card-h) * 0.9, 48cqw);
+    width: min(var(--screen-h) * 0.9, var(--card-share, 48cqw));
+  }
+}
+
+/* Laptops: the card gives the wall a little more of the box. */
+@media (min-width: 1025px) and (max-width: 1600px) {
+  .featured {
+    --card-share: 44cqw;
   }
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import DriftRow from '@/components/DriftRow/DriftRow';
 import VideoLightbox from '@/components/VideoLightbox/VideoLightbox';
 import { cloudinaryVideoPoster, optimizeCloudinaryUrl } from '@/utils/cloudinaryHelpers';
@@ -34,8 +34,6 @@ interface TestimonialsProps {
  * Smaller screens get a drifting row instead.
  */
 const Testimonials = ({ eyebrow, title, featured, cards }: TestimonialsProps) => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
   const wallRef = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState<Testimonial | null>(null);
   const [edges, setEdges] = useState({ above: false, below: false });
@@ -59,22 +57,6 @@ const Testimonials = ({ eyebrow, title, featured, cards }: TestimonialsProps) =>
     };
   }, []);
 
-  // The height of the header above the box, so the card can leave room for it: the section's first
-  // view, header and card together, then fits the screen too.
-  useLayoutEffect(() => {
-    const section = sectionRef.current;
-    const box = boxRef.current;
-    if (!section || !box) return;
-    const measure = () => {
-      const leadIn = box.getBoundingClientRect().top - section.getBoundingClientRect().top;
-      section.style.setProperty('--lead-in', `${Math.round(leadIn)}px`);
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
   const renderCard = (card: Card, index: number) => {
     const accent = ACCENTS[index % ACCENTS.length];
     return isQuote(card) ? (
@@ -91,10 +73,10 @@ const Testimonials = ({ eyebrow, title, featured, cards }: TestimonialsProps) =>
   const keyOf = (card: Card) => (isQuote(card) ? `quote-${card.name}` : card.video);
 
   return (
-    <section ref={sectionRef} className={styles.section}>
+    <section className={styles.section}>
       <SectionHeader eyebrow={eyebrow} title={title} accent="coral" />
 
-      <div ref={boxRef} className={styles.box}>
+      <div className={styles.box}>
         <div className={styles.featured}>
           <VideoCard
             testimonial={featured}
