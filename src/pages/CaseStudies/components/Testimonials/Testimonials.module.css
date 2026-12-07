@@ -6,17 +6,18 @@
 
 /* Wide screens: the card is the screen's height below the navbar (the 100px every in-page link
    leaves, and a little breathing room) less the header above it (--lead-in, measured), so header
-   and card fit the screen together. The wall runs a little taller; as the page scrolls on, the
-   card sticks under the navbar while the wall's end passes it. */
+   and card fit the screen together. The wall is the full screen's height, taller by the header;
+   as the page scrolls on, the card sticks under the navbar while the wall's end passes it. */
 @media (min-width: 1025px) {
   .box {
-    --card-h: calc(max(560px, 100dvh - 130px) - var(--lead-in, 0px));
+    --screen-h: max(560px, 100dvh - 130px);
+    --card-h: calc(var(--screen-h) - var(--lead-in, 0px));
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
     column-gap: var(--space-6);
     width: min(var(--content-width), 100% - 2 * var(--gutter));
-    height: calc(var(--card-h) + var(--block-5));
+    height: var(--screen-h);
     margin-inline: auto;
     /* The featured card's width is held to a share of the box's. */
     container-type: inline-size;

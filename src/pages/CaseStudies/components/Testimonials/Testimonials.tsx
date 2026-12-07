@@ -41,7 +41,7 @@ interface TestimonialsProps {
  * The featured testimonial, large, beside a wall of the rest. On wide screens the wall is its own
  * scroll area, fading at an edge while there's more past it and handing the scroll back to the
  * page at either end; it starts a little low and rises into place as the section comes in. The
- * wall is a little taller than the card, which stays put beside it as the page scrolls past.
+ * wall is a screen tall, taller than the card, which stays put beside it as the page scrolls past.
  * Smaller screens get a drifting row instead.
  */
 const Testimonials = ({ eyebrow, title, featured, cards }: TestimonialsProps) => {
