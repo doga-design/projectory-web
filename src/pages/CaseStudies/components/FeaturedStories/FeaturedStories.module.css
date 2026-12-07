@@ -30,7 +30,7 @@
 }
 
 .carousel > :last-child {
-  margin-top: var(--block-2);
+  margin-top: var(--space-7);
 }
 
 .viewport {
@@ -246,7 +246,7 @@
   }
 
   .carousel > :last-child {
-    margin-top: var(--space-6);
+    margin-top: var(--space-4);
   }
 
   .headline {
