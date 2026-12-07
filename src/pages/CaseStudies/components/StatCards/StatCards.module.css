@@ -163,7 +163,7 @@
    lower one by its right, so those are given here. */
 @media (max-width: 768px) {
   .section {
-    --card: min(200px, 34vw);
+    --card: min(200px, 37vw);
     --mid: calc(1.15 * var(--card));
     --lh-upper-bottom: calc(100% - var(--mid) + 0.14 * var(--card));
     --lh-lower-right: calc(50% - 1.55 * var(--card));
@@ -175,7 +175,7 @@
   }
 
   .card:nth-child(1) {
-    --fan-x: -78%;
+    --fan-x: -72%;
   }
 
   /* The middle card leads: a little bigger (its box, not a scale, so its copy stays the same size
@@ -186,13 +186,14 @@
   }
 
   .card:nth-child(3) {
-    --fan-x: 77%;
+    --fan-x: 71%;
   }
 
-  /* The desktop line breaks are too wide here, so the label wraps on its own. */
+  /* The desktop line breaks are too wide here, so the label wraps on its own, in even lines. */
   .label {
-    font-size: var(--font-size-s);
+    font-size: var(--font-size-sm);
     white-space: normal;
+    text-wrap: balance;
   }
 
   .value {
