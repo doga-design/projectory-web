@@ -25,8 +25,8 @@
   .featured {
     --card-ratio: 9 / 10;
     position: sticky;
-    /* A little more room under the navbar than an in-page link leaves. */
-    top: 105px;
+    /* The navbar floats 18px from the top and is 72px tall: the same 18px again below it. */
+    top: calc(18px + 72px + 18px);
     width: min((100cqh - var(--lead-in, 0px)) * 0.9, 48cqw);
   }
 
