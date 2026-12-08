@@ -30,10 +30,6 @@
   gap: var(--space-7);
 }
 
-.carousel > :last-child {
-  margin-top: var(--space-7);
-}
-
 /* The slides, and the phone arrows over them. Isolated, so the arrows sit above the slides' shade
    and tint. */
 .stage {
@@ -148,21 +144,32 @@
 /* ── The middle story's copy ─── */
 
 /* Every story's copy sits in the same cell, so the block is as tall as the tallest one. The old
-   copy fades out quickly; the new one rises in once the slides have mostly moved. */
+   copy fades out quickly; the new one rises in once the slides have mostly moved. The title's
+   column is as wide as the title (its max-width); the summary's is as wide as the summary (its
+   max-width, so it runs to three lines at most), held to the right edge. The dots sit below, in
+   the last column: under Learn More. */
 .slides {
   --rise: 16px;
   display: grid;
+  grid-template-columns: auto minmax(0, max-content);
+  justify-content: space-between;
+  column-gap: var(--block-2);
+  /* The carousel's gap, between the copy and the dots too. */
+  row-gap: inherit;
   width: var(--slide);
   margin-inline: auto;
 }
 
-/* The title's column is as wide as the title (its max-width); the summary takes the rest, so it
-   runs to three lines at most. */
+.slides > :last-child {
+  grid-column: -2;
+  justify-self: start;
+}
+
+/* Each story's copy shares the block's columns. */
 .slides > .copy {
-  grid-area: 1 / 1;
+  grid-area: 1 / 1 / auto / -1;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: var(--block-2);
+  grid-template-columns: subgrid;
   align-items: start;
   visibility: hidden;
   transition: visibility 0s linear 0.2s;
@@ -216,9 +223,7 @@
   gap: var(--space-2);
 }
 
-/* Held to the right of its column, so the summary's measure ends under the photo's right edge. */
 .details {
-  justify-self: end;
   gap: var(--space-5);
 }
 
@@ -263,10 +268,6 @@
     gap: var(--space-5);
   }
 
-  .carousel > :last-child {
-    margin-top: var(--space-3);
-  }
-
   .headline {
     font-size: var(--font-size-xl);
   }
@@ -304,11 +305,9 @@
     gap: var(--space-6);
   }
 
-  /* The dots line up under the copy's left edge, below Learn More. */
-  .carousel > :last-child {
-    justify-content: flex-start;
-    width: var(--slide);
-    margin: var(--space-4) auto 0;
+  /* One column: the dots line up under the copy's left edge, below Learn More. */
+  .slides {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .card {
@@ -372,7 +371,6 @@
   }
 
   .slides > .copy {
-    grid-template-columns: 1fr;
     row-gap: var(--space-5);
   }
 

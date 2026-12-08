@@ -136,7 +136,7 @@ const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps)
         </div>
 
         {/* Every study's copy sits in the same cell, so the block is always as tall as the
-            longest and never resizes between stories. */}
+            longest and never resizes between stories. The dots go under it, in its grid. */}
         <div className={styles.slides}>
           {studies.map((study, index) => {
             const isActive = index === selected;
@@ -159,16 +159,16 @@ const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps)
               </div>
             );
           })}
-        </div>
 
-        <ProgressDots
-          labels={studies.map((study) => study.name.trim())}
-          active={selected}
-          duration={CYCLE_MS}
-          paused={paused}
-          onSelect={(index) => emblaApi?.scrollTo(index)}
-          onComplete={() => emblaApi?.scrollNext()}
-        />
+          <ProgressDots
+            labels={studies.map((study) => study.name.trim())}
+            active={selected}
+            duration={CYCLE_MS}
+            paused={paused}
+            onSelect={(index) => emblaApi?.scrollTo(index)}
+            onComplete={() => emblaApi?.scrollNext()}
+          />
+        </div>
       </div>
     </section>
   );
