@@ -4,10 +4,10 @@
   gap: var(--block-2);
 }
 
-/* Wide screens: the box is the screen's height below the navbar (the 100px every in-page link
+/* Wide screens: --screen-h is the screen's height below the navbar (the 100px every in-page link
    leaves, and a little breathing room); the header above it scrolls by first. The card fits it,
-   and the wall is as tall; as the page scrolls on, the card sticks under the navbar while the
-   wall's end passes it. */
+   and the box, with the wall, runs on well past it, two to three times the card's height; as the page
+   scrolls on, the card sticks under the navbar while the rest of the wall passes it. */
 @media (min-width: 1025px) {
   .box {
     --screen-h: max(560px, 100dvh - 130px);
@@ -16,7 +16,7 @@
     align-items: start;
     column-gap: var(--space-6);
     width: min(var(--content-width), 100% - 2 * var(--gutter));
-    height: var(--screen-h);
+    height: calc(1.8 * var(--screen-h));
     margin-inline: auto;
     /* The featured card's width is held to a share of the box's. */
     container-type: inline-size;

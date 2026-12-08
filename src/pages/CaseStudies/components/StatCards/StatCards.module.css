@@ -15,10 +15,10 @@
   --lh-upper-top: calc(var(--mid) - 0.64 * var(--card));
   --lh-upper-left: calc(50% - 0.98 * var(--card));
   --lh-upper-w: calc(0.56 * var(--card));
-  /* The teal lies behind the middle card, showing below it. */
-  --lh-midLeft-top: calc(var(--mid) + 0.2 * var(--card));
-  --lh-midLeft-left: calc(50% - 0.33 * var(--card));
-  --lh-midLeft-w: calc(0.65 * var(--card));
+  /* The teal peeks out below the middle card, a little left of its centre. */
+  --lh-midLeft-top: calc(var(--mid) + 0.55 * var(--card));
+  --lh-midLeft-left: calc(50% - 0.45 * var(--card));
+  --lh-midLeft-w: calc(0.55 * var(--card));
   --lh-midRight-top: calc(var(--mid) - 0.7 * var(--card));
   --lh-midRight-right: calc(50% - 0.78 * var(--card));
   --lh-midRight-w: calc(0.39 * var(--card));
@@ -166,6 +166,7 @@
     --card: min(200px, 37vw);
     --mid: calc(1.15 * var(--card));
     --lh-upper-bottom: calc(100% - var(--mid) + 0.14 * var(--card));
+    --lh-midLeft-top: calc(var(--mid) + 0.6 * var(--card));
     --lh-lower-right: calc(50% - 1.55 * var(--card));
     height: calc(2.5 * var(--card));
   }
