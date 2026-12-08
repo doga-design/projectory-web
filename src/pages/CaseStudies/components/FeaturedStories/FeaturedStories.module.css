@@ -251,12 +251,11 @@
   color: var(--brand-coral);
 }
 
-/* The hero's body size (see LandingHero's description); on smaller screens it steps down with the
-   stat cards' labels (see StatCards). */
+/* Body copy, a clear step below the headline; it steps down again on smaller screens. */
 .summary {
-  max-width: 26em;
+  max-width: 28em;
   font-family: var(--font-body);
-  font-size: clamp(20px, 0.4vw + 16px, var(--font-size-lead));
+  font-size: var(--font-size-lg);
   line-height: var(--leading-loose);
   color: var(--color-text);
 }
@@ -283,7 +282,7 @@
 
 @media (max-width: 1440px) {
   .summary {
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-md);
   }
 }
 
