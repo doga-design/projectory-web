@@ -242,10 +242,11 @@
   color: var(--brand-coral);
 }
 
+/* The hero's body size (see LandingHero's description): the smallest body copy on the site. */
 .summary {
   max-width: 32em;
   font-family: var(--font-body);
-  font-size: var(--font-size-md);
+  font-size: clamp(20px, 0.4vw + 16px, var(--font-size-lead));
   line-height: var(--leading-loose);
   color: var(--color-text);
 }
@@ -267,10 +268,6 @@
 
   .details {
     gap: var(--space-4);
-  }
-
-  .summary {
-    font-size: var(--font-size-s);
   }
 }
 
@@ -356,6 +353,11 @@
   .slides > .copy {
     grid-template-columns: 1fr;
     row-gap: var(--space-5);
+  }
+
+  /* As the hero's body copy on phones. */
+  .summary {
+    font-size: var(--font-size-md);
   }
 
   /* The title runs the copy's full width: a phone column is narrower than the desktop cap. */
