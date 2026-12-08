@@ -5,9 +5,9 @@
 }
 
 /* Wide screens: --screen-h is the screen's height below the navbar (the 100px every in-page link
-   leaves, and a little breathing room); the header above it scrolls by first. The card fits it,
-   and the box, with the wall, runs on well past it, two to three times the card's height; as the page
-   scrolls on, the card sticks under the navbar while the rest of the wall passes it. */
+   leaves, and a little breathing room); the header above it scrolls by first. The card fits it.
+   The box is as tall as the wall, which is as tall as all its cards (see DriftColumns); as the page
+   scrolls on, the card sticks under the navbar while the whole wall passes it. */
 @media (min-width: 1025px) {
   .box {
     --screen-h: max(560px, 100dvh - 130px);
@@ -16,7 +16,6 @@
     align-items: start;
     column-gap: var(--space-5);
     width: min(var(--content-width), 100% - 2 * var(--gutter));
-    height: calc(1.8 * var(--screen-h));
     margin-inline: auto;
     /* The featured card's width is held to a share of the box's. */
     container-type: inline-size;
@@ -41,9 +40,9 @@
 
 /* ── The wall ─── */
 
-/* As tall as the box: the drifting columns fill it (see DriftColumns). */
+/* As tall as its cards (see DriftColumns), and so it sets the box's height. */
 .wall {
-  align-self: stretch;
+  align-self: start;
 }
 
 /* ── Smaller screens: the featured card, then the drifting row ─── */

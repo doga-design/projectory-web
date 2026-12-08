@@ -1,5 +1,19 @@
-/* Two columns side by side, clipped to the wall, fading where cards drift out at the top and in at
-   the bottom. --gap spaces the cards both ways. */
+/* The fades' depth, animated in when the drift starts. */
+@property --fade-top {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-bottom {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Two columns side by side, clipped to the wall. Its height is set by the component: the tallest
+   column's. Once drifting, it fades where cards drift out at the top and in at the bottom; before
+   that every card shows whole. --gap spaces the cards both ways. */
 .wall {
   --gap: var(--space-5);
   display: grid;
@@ -13,17 +27,25 @@
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent,
-    #000 var(--block-2),
-    #000 calc(100% - var(--block-5)),
+    #000 var(--fade-top),
+    #000 calc(100% - var(--fade-bottom)),
     transparent
   );
   mask-image: linear-gradient(
     to bottom,
     transparent,
-    #000 var(--block-2),
-    #000 calc(100% - var(--block-5)),
+    #000 var(--fade-top),
+    #000 calc(100% - var(--fade-bottom)),
     transparent
   );
+  transition:
+    --fade-top 0.8s ease,
+    --fade-bottom 0.8s ease;
+}
+
+.wall[data-drifting] {
+  --fade-top: var(--block-2);
+  --fade-bottom: var(--block-5);
 }
 
 /* The same gap between one set and its repeat as between cards, so the loop has no seam. */

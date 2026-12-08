@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   motion,
   useAnimationFrame,
@@ -31,22 +31,29 @@ interface DriftColumnsProps<T> {
   className?: string;
 }
 
-/** One column: its set repeated to fill the wall, lifted by the shared position and wrapped by its
-    own height, so columns of different heights each loop without a seam. */
+/** One column: its set (repeated to fill the wall once the drift has started), lifted by the shared
+    position and wrapped by its own height, so columns of different heights each loop without a
+    seam. */
 const Column = <T,>({
   items,
   position,
   wallHeight,
+  repeat,
   getKey,
   renderItem,
+  onMeasure,
   onHover,
   onFocusCard,
 }: {
   items: readonly T[];
   position: MotionValue<number>;
   wallHeight: number;
+  /** Whether the repeats are drawn. Until then only the one set shows, so nothing reads twice. */
+  repeat: boolean;
   getKey: (item: T) => string;
   renderItem: (item: T) => ReactNode;
+  /** The height of one set: the wall is as tall as its tallest column's. */
+  onMeasure: (height: number) => void;
   onHover: (hovering: boolean) => void;
   /** A card was focused from the keyboard: the position that brings it into view. */
   onFocusCard: (target: number) => void;
@@ -61,15 +68,17 @@ const Column = <T,>({
     const track = trackRef.current;
     const firstSet = firstSetRef.current;
     if (!track || !firstSet) return;
-    const measure = () =>
+    const measure = () => {
       setSetHeight(firstSet.offsetHeight + parseFloat(getComputedStyle(track).rowGap || '0'));
+      onMeasure(firstSet.offsetHeight);
+    };
     const observer = new ResizeObserver(measure);
     observer.observe(firstSet);
     return () => observer.disconnect();
-  }, []);
+  }, [onMeasure]);
 
   // Enough to still fill the wall when the column is a whole set along.
-  const copies = setHeight ? Math.ceil(wallHeight / setHeight) + 1 : 1;
+  const copies = repeat && setHeight ? Math.ceil(wallHeight / setHeight) + 1 : 1;
 
   // The repeats are hidden from screen readers, so their buttons leave the tab order. Not `inert`:
   // that would also stop them responding to the mouse.
@@ -123,12 +132,16 @@ const Column = <T,>({
 
 /**
  * Side-by-side columns of cards that drift slowly upwards forever, easing to a stop while a card
- * is hovered or focused. The wheel always scrolls the page: the wall is endless and taller than
+ * is hovered or focused. The wall is exactly as tall as its tallest column, so scrolling the page
+ * past it shows every card once; it holds still until its bottom is on screen, and only then starts
+ * to drift and loop. The wheel always scrolls the page: the wall is endless and taller than
  * the screen, so taking the wheel over it left people stuck in the section. Only the first copy of each column is exposed to keyboards and screen readers.
  */
 const DriftColumns = <T,>({ columns, getKey, renderItem, className }: DriftColumnsProps<T>) => {
   const wallRef = useRef<HTMLDivElement>(null);
   const [wallHeight, setWallHeight] = useState(0);
+  const [setHeights, setSetHeights] = useState<number[]>([]);
+  const [drifting, setDrifting] = useState(false);
   const position = useMotionValue(0);
   const inView = useInView(wallRef);
   const reducedMotion = useReducedMotion();
@@ -141,6 +154,24 @@ const DriftColumns = <T,>({ columns, getKey, renderItem, className }: DriftColum
     focusTarget: null as number | null,
   });
 
+  const columnCount = columns.length;
+  // One stable callback per column, so measuring doesn't re-run its effect.
+  const measureCallbacks = useMemo(
+    () =>
+      Array.from(
+        { length: columnCount },
+        (_, index) => (height: number) =>
+          setSetHeights((heights) => {
+            if (heights[index] === height) return heights;
+            const next = [...heights];
+            next[index] = height;
+            return next;
+          })
+      ),
+    [columnCount]
+  );
+  const contentHeight = setHeights.length ? Math.max(...setHeights.filter(Boolean), 0) : 0;
+
   useEffect(() => {
     const wall = wallRef.current;
     if (!wall) return;
@@ -151,6 +182,16 @@ const DriftColumns = <T,>({ columns, getKey, renderItem, className }: DriftColum
 
   useAnimationFrame((_, delta) => {
     if (!inView) return;
+    const wall = wallRef.current;
+    if (!drifting) {
+      // Every card has been on screen once the wall's bottom has: from then on it may loop.
+      if (wall && contentHeight && wall.getBoundingClientRect().bottom <= window.innerHeight) {
+        // A card focused while the wall was still is already in view: nothing to bring in.
+        motionState.current.focusTarget = null;
+        setDrifting(true);
+      }
+      return;
+    }
     const state = motionState.current;
     // A long frame (a background tab coming back) shouldn't throw the wall forward.
     const dt = Math.min(delta, 50) / 1000;
@@ -169,6 +210,8 @@ const DriftColumns = <T,>({ columns, getKey, renderItem, className }: DriftColum
     <div
       ref={wallRef}
       className={`${styles.wall}${className ? ` ${className}` : ''}`}
+      style={{ height: contentHeight || undefined }}
+      data-drifting={drifting || undefined}
       onBlur={() => {
         motionState.current.focusTarget = null;
       }}
@@ -184,8 +227,10 @@ const DriftColumns = <T,>({ columns, getKey, renderItem, className }: DriftColum
           items={items}
           position={position}
           wallHeight={wallHeight}
+          repeat={drifting}
           getKey={getKey}
           renderItem={renderItem}
+          onMeasure={measureCallbacks[index]}
           onHover={(hovering) => {
             motionState.current.hovering = hovering;
           }}
