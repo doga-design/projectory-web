@@ -147,7 +147,7 @@ const FeaturedStories = ({ id, eyebrow, title, studyIds }: FeaturedStoriesProps)
                 inert={!isActive}
               >
                 <div className={styles.heading}>
-                  <h3 className={styles.headline}>{noWidow(study.tagline)}</h3>
+                  <h3 className={styles.headline}>{study.tagline}</h3>
                   <p className={styles.name}>{noWidow(study.name)}</p>
                 </div>
                 <div className={styles.details}>

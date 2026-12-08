@@ -156,10 +156,12 @@
   margin-inline: auto;
 }
 
+/* The title's column is as wide as the title (its max-width); the summary takes the rest, so it
+   runs to three lines at most. */
 .slides > .copy {
   grid-area: 1 / 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   column-gap: var(--block-2);
   align-items: start;
   visibility: hidden;
@@ -214,7 +216,9 @@
   gap: var(--space-2);
 }
 
+/* Held to the right of its column, so the summary's measure ends under the photo's right edge. */
 .details {
+  justify-self: end;
   gap: var(--space-5);
 }
 
@@ -225,7 +229,7 @@
 }
 
 .headline {
-  max-width: 12em;
+  max-width: 13em;
   font-family: var(--font-medium);
   font-size: var(--font-size-2xl);
   font-weight: 500;
@@ -242,9 +246,10 @@
   color: var(--brand-coral);
 }
 
-/* The hero's body size (see LandingHero's description): the smallest body copy on the site. */
+/* The hero's body size (see LandingHero's description); on smaller screens it steps down with the
+   stat cards' labels (see StatCards). */
 .summary {
-  max-width: 32em;
+  max-width: 26em;
   font-family: var(--font-body);
   font-size: clamp(20px, 0.4vw + 16px, var(--font-size-lead));
   line-height: var(--leading-loose);
@@ -272,6 +277,18 @@
 
   .summary {
     line-height: var(--leading-relaxed);
+  }
+}
+
+@media (max-width: 1440px) {
+  .summary {
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media (max-width: 1024px) {
+  .summary {
+    font-size: var(--font-size-sm);
   }
 }
 
@@ -359,15 +376,7 @@
     row-gap: var(--space-5);
   }
 
-  /* As the hero's body copy on phones. */
-  .summary {
-    font-size: var(--font-size-md);
-  }
-
-  /* The title runs the copy's full width: a phone column is narrower than the desktop cap. */
   .headline {
-    max-width: none;
     font-size: var(--font-size-xl);
-    text-wrap: pretty;
   }
 }
