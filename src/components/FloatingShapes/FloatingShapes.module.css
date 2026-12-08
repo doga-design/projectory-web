@@ -38,6 +38,8 @@
   top: var(--lh-midLeft-top, 42%);
   left: var(--lh-midLeft-left, clamp(-120px, -8vw, -60px));
   width: var(--lh-midLeft-w, clamp(80px, 18vw, 340px));
+  /* Added to the drift's own rotation. */
+  rotate: var(--lh-midLeft-rotate, 0deg);
   animation: floatShape 4.8s ease-in-out 0.6s infinite alternate;
 }
 
@@ -105,7 +107,6 @@
     left: var(--lh-midLeft-left, 7%);
     right: var(--lh-midLeft-right, auto);
     width: var(--lh-midLeft-w, clamp(80px, 22vw, 130px));
-    rotate: var(--lh-midLeft-rotate, 0deg);
   }
 
   .shapeMidRight {

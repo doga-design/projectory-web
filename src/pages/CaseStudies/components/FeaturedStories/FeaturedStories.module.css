@@ -10,15 +10,16 @@
    screen, smaller and dimmed, a --gap from it. Slides, copy and dots fit the screen below the
    navbar together (the header above scrolls by first): on a shorter screen the slide narrows to
    --stage-h, set by useStageHeight, keeping the photo 16:9 as in the design. It stops at
-   --narrowest, so the copy under it (which takes its width) never gets cramped. */
+   --narrowest, so it never looks slim: on the shortest laptops the dots may then sit just below
+   the screen. */
 .carousel {
-  --narrowest: min(720px, 100cqw - 2 * var(--gutter));
+  --narrowest: min(900px, 100cqw - 2 * var(--gutter));
   --slide: min(
     var(--content-width),
     100cqw - 2 * var(--gutter),
     max(var(--narrowest), var(--stage-h, 100vh) * 16 / 9)
   );
-  --gap: var(--space-8);
+  --gap: var(--block-2);
   --side-scale: 0.79;
   --move: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   /* So --slide can be read anywhere inside, a card's height included. */
@@ -27,10 +28,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-7);
-}
-
-.carousel > :last-child {
-  margin-top: var(--space-7);
 }
 
 /* The slides, and the phone arrows over them. Isolated, so the arrows sit above the slides' shade
@@ -68,8 +65,7 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border: var(--border-hairline);
-  /* The big-card radius, as the site's other large media cards. */
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
   transition:
     scale var(--move),
@@ -148,19 +144,32 @@
 /* ── The middle story's copy ─── */
 
 /* Every story's copy sits in the same cell, so the block is as tall as the tallest one. The old
-   copy fades out quickly; the new one rises in once the slides have mostly moved. */
+   copy fades out quickly; the new one rises in once the slides have mostly moved. The title's
+   column is as wide as the title (its max-width); the summary's is as wide as the summary (its
+   max-width, so it runs to three lines at most), held to the right edge. The dots sit below, in
+   the last column: under Learn More. */
 .slides {
   --rise: 16px;
   display: grid;
+  grid-template-columns: auto minmax(0, max-content);
+  justify-content: space-between;
+  column-gap: var(--block-2);
+  /* The carousel's gap, between the copy and the dots too. */
+  row-gap: inherit;
   width: var(--slide);
   margin-inline: auto;
 }
 
+.slides > :last-child {
+  grid-column: -2;
+  justify-self: start;
+}
+
+/* Each story's copy shares the block's columns. */
 .slides > .copy {
-  grid-area: 1 / 1;
+  grid-area: 1 / 1 / auto / -1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: var(--block-2);
+  grid-template-columns: subgrid;
   align-items: start;
   visibility: hidden;
   transition: visibility 0s linear 0.2s;
@@ -225,7 +234,7 @@
 }
 
 .headline {
-  max-width: 12em;
+  max-width: 13em;
   font-family: var(--font-medium);
   font-size: var(--font-size-2xl);
   font-weight: 500;
@@ -242,24 +251,21 @@
   color: var(--brand-coral);
 }
 
-/* The hero's body size (see LandingHero's description): the smallest body copy on the site. */
+/* The hero's body size (see LandingHero's description); on smaller screens it steps down with the
+   stat cards' labels (see StatCards). */
 .summary {
-  max-width: 32em;
+  max-width: 26em;
   font-family: var(--font-body);
   font-size: clamp(20px, 0.4vw + 16px, var(--font-size-lead));
   line-height: var(--leading-loose);
   color: var(--color-text);
 }
 
-/* Short laptop screens: the copy and dots sit closer and a size down, as in the design, leaving
-   the slide the height to stay wide. */
+/* Short laptop screens: the copy and dots sit closer, the title a size down and the summary's
+   lines tighter (the hero's leading), leaving the slide the height to stay wide. */
 @media (min-width: 769px) and (max-height: 900px) {
   .carousel {
-    gap: var(--space-6);
-  }
-
-  .carousel > :last-child {
-    margin-top: var(--space-4);
+    gap: var(--space-5);
   }
 
   .headline {
@@ -267,7 +273,23 @@
   }
 
   .details {
-    gap: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .summary {
+    line-height: var(--leading-relaxed);
+  }
+}
+
+@media (max-width: 1440px) {
+  .summary {
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media (max-width: 1024px) {
+  .summary {
+    font-size: var(--font-size-sm);
   }
 }
 
@@ -283,11 +305,9 @@
     gap: var(--space-6);
   }
 
-  /* The dots line up under the copy's left edge, below Learn More. */
-  .carousel > :last-child {
-    justify-content: flex-start;
-    width: var(--slide);
-    margin: var(--space-4) auto 0;
+  /* One column: the dots line up under the copy's left edge, below Learn More. */
+  .slides {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .card {
@@ -351,19 +371,10 @@
   }
 
   .slides > .copy {
-    grid-template-columns: 1fr;
     row-gap: var(--space-5);
   }
 
-  /* As the hero's body copy on phones. */
-  .summary {
-    font-size: var(--font-size-md);
-  }
-
-  /* The title runs the copy's full width: a phone column is narrower than the desktop cap. */
   .headline {
-    max-width: none;
     font-size: var(--font-size-xl);
-    text-wrap: pretty;
   }
 }
