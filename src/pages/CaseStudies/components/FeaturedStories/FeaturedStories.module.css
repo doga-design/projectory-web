@@ -253,7 +253,7 @@
 
 /* Body copy, a clear step below the headline; it steps down again on smaller screens. */
 .summary {
-  max-width: 28em;
+  max-width: 26em;
   font-family: var(--font-body);
   font-size: var(--font-size-lg);
   line-height: var(--leading-loose);
