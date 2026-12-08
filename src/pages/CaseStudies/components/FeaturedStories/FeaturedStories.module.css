@@ -10,15 +10,16 @@
    screen, smaller and dimmed, a --gap from it. Slides, copy and dots fit the screen below the
    navbar together (the header above scrolls by first): on a shorter screen the slide narrows to
    --stage-h, set by useStageHeight, keeping the photo 16:9 as in the design. It stops at
-   --narrowest, so the copy under it (which takes its width) never gets cramped. */
+   --narrowest, so it never looks slim: on the shortest laptops the dots may then sit just below
+   the screen. */
 .carousel {
-  --narrowest: min(720px, 100cqw - 2 * var(--gutter));
+  --narrowest: min(900px, 100cqw - 2 * var(--gutter));
   --slide: min(
     var(--content-width),
     100cqw - 2 * var(--gutter),
     max(var(--narrowest), var(--stage-h, 100vh) * 16 / 9)
   );
-  --gap: var(--space-8);
+  --gap: var(--block-2);
   --side-scale: 0.79;
   --move: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   /* So --slide can be read anywhere inside, a card's height included. */
@@ -68,8 +69,7 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border: var(--border-hairline);
-  /* The big-card radius, as the site's other large media cards. */
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   background: var(--color-surface);
   transition:
     scale var(--move),
@@ -251,15 +251,15 @@
   color: var(--color-text);
 }
 
-/* Short laptop screens: the copy and dots sit closer and a size down, as in the design, leaving
-   the slide the height to stay wide. */
+/* Short laptop screens: the copy and dots sit closer, the title a size down and the summary's
+   lines tighter (the hero's leading), leaving the slide the height to stay wide. */
 @media (min-width: 769px) and (max-height: 900px) {
   .carousel {
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
   .carousel > :last-child {
-    margin-top: var(--space-4);
+    margin-top: var(--space-3);
   }
 
   .headline {
@@ -267,7 +267,11 @@
   }
 
   .details {
-    gap: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .summary {
+    line-height: var(--leading-relaxed);
   }
 }
 

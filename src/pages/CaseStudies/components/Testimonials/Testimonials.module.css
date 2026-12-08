@@ -14,7 +14,7 @@
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
-    column-gap: var(--space-6);
+    column-gap: var(--space-5);
     width: min(var(--content-width), 100% - 2 * var(--gutter));
     height: calc(1.8 * var(--screen-h));
     margin-inline: auto;
