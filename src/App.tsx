@@ -9,8 +9,6 @@ import LoadingScreen from '@/components/layout/LoadingScreen/LoadingScreen';
 const Home = lazy(() => import('@/pages/Home/Home'));
 const WhoWeAre = lazy(() => import('@/pages/WhoWeAre/WhoWeAre'));
 const CaseStudies = lazy(() => import('@/pages/CaseStudies/CaseStudies'));
-// EXPERIMENT: unlinked logo-wall page for trying the "Our Clients" layout.
-const LogoWall = lazy(() => import('@/pages/LogoWall/LogoWall'));
 const GetStarted = lazy(() => import('@/pages/GetStarted/GetStarted'));
 const CaseStudyPage = lazy(() => import('@/pages/CaseStudyPages/CaseStudyPage'));
 const Product = lazy(() => import('@/pages/Products/Products'));
@@ -79,7 +77,6 @@ const App = () => {
               <Route path="/products" element={<Product />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/case-studies" element={<CaseStudies />} />
-              <Route path="/logo-wall" element={<LogoWall />} />
               <Route path="/partners" element={<Partners />} />
               <Route path="/case-study/:id" element={<CaseStudyPage />} />
               <Route path="/products/:id" element={<ProductPage />} />
