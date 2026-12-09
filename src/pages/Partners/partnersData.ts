@@ -27,7 +27,7 @@ export const sectionIds = {
 export const partnersHero = {
   eyebrow: 'Projectory Partner Network',
   title: 'Your Partners\nin Engagement',
-  body: 'The Projectory Partner Network is for planners, agencies and event organizers who wish to add audience engagement to their clients’ events.',
+  body: 'The Projectory Partner Network is for planners, agencies, DMOs and event organizers who wish to add audience engagement to their clients’ events.',
   cta: { label: 'Join the network', scrollTo: sectionIds.programs },
 };
 
@@ -71,7 +71,7 @@ export const partnerPrograms = {
     {
       accent: 'teal',
       title: 'Resell',
-      caption: 'Consultants, agencies, production companies',
+      caption: 'Consultants, agencies, DMOs, production companies',
       body: 'You own the client relationship. We’ll partner to build and pitch together.',
       features: [
         'A 30% discounted partner rate to mark up or pass through.',
